@@ -137,12 +137,13 @@ async function runPrerender() {
   // 2. Add Official neighborhoods (Curitiba)
   OFFICIAL_BAIRROS.forEach(b => {
     const sede = b === 'Bacacheri';
+    const boaVista = b === 'Boa Vista';
     routes.push({
       path: `contabilidade-em/curitiba/bairro-${slugify(b)}`,
-      title: sede ? 'Contabilidade no Bacacheri, Curitiba | DSM Contabilidade' : `Contabilidade e Abertura de Empresa no Bairro ${b} em Curitiba | DSM`,
-      description: sede ? 'Contabilidade para empresas no Bacacheri, com atendimento na sede da DSM em Curitiba. Converse sobre abertura, troca de contador ou organização das rotinas da sua empresa.' : `Buscando escritório de contabilidade qualificado no bairro ${b} em Curitiba PR? Atendimento próximo de contador exclusivo e abertura ágil de CNPJ pela DSM.`,
+      title: boaVista ? 'Contabilidade no Boa Vista, Curitiba | DSM Contabilidade' : sede ? 'Contabilidade no Bacacheri, Curitiba | DSM Contabilidade' : `Contabilidade e Abertura de Empresa no Bairro ${b} em Curitiba | DSM`,
+      description: boaVista ? 'Contabilidade mensal e folha para empresas do Boa Vista, em Curitiba. Saiba o que comparar antes de trocar de escritório. A sede da DSM fica no Bacacheri.' : sede ? 'Contabilidade para empresas no Bacacheri, com atendimento na sede da DSM em Curitiba. Converse sobre abertura, troca de contador ou organização das rotinas da sua empresa.' : `Buscando escritório de contabilidade qualificado no bairro ${b} em Curitiba PR? Atendimento próximo de contador exclusivo e abertura ágil de CNPJ pela DSM.`,
       keywords: `contabilidade ${b.toLowerCase()}, escritorio contabilidade ${b.toLowerCase()}, abrir empresa ${b.toLowerCase()}, contador ${b.toLowerCase()}`,
-      bodyTitle: sede ? 'Contabilidade no Bacacheri, Curitiba' : `Atendimento Contábil Consultivo Exclusivo no Bairro ${b}`,
+      bodyTitle: boaVista ? 'Contabilidade no Boa Vista, Curitiba' : sede ? 'Contabilidade no Bacacheri, Curitiba' : `Atendimento Contábil Consultivo Exclusivo no Bairro ${b}`,
       priority: '0.7'
     });
   });
@@ -280,7 +281,15 @@ async function runPrerender() {
   ${extraHead}
 `;
 
-    const internalDetails = route.path === 'contabilidade-em/curitiba/bairro-bacacheri' ? `
+    const internalDetails = route.path === 'contabilidade-em/curitiba/bairro-boa-vista' ? `
+      <section aria-labelledby="troca-de-contador-boa-vista">
+        <h2 id="troca-de-contador-boa-vista">Antes de trocar de contador no Boa Vista</h2>
+        <p>Compare o que está incluído na proposta, não só a mensalidade.</p>
+        <ul><li><strong>Rotinas que sua empresa usa:</strong> Liste notas fiscais, conciliação bancária e folha. Pergunte quais dessas rotinas estão incluídas e o que seria cobrado à parte.</li>
+        <li><strong>Mês de transição:</strong> Confirme com os dois escritórios quem cuida do fechamento em andamento, quais arquivos precisam ser entregues e quando começa o novo atendimento.</li>
+        <li><strong>Canal de envio:</strong> Combine o canal para entregar documentos e histórico. Na primeira mensagem, basta resumir a atividade e a necessidade, sem mandar senhas nem documentos pessoais.</li></ul>
+        <p><a href="/contabilidade-em/curitiba/bairro-bacacheri">Conhecer a sede da DSM no Bacacheri</a></p>
+      </section>` : route.path === 'contabilidade-em/curitiba/bairro-bacacheri' ? `
       <section aria-labelledby="primeira-conversa-bacacheri">
         <h2 id="primeira-conversa-bacacheri">O que preparar para conversar com um contador no Bacacheri</h2>
         <ul>

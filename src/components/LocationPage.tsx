@@ -112,7 +112,11 @@ export default function LocationPage() {
   };
 
   const isBacacheri = fullSlug === 'curitiba/bairro-bacacheri';
+  const isBoaVista = fullSlug === 'curitiba/bairro-boa-vista';
+  const isReviewedLocal = isBacacheri || isBoaVista;
+  const boaVistaDescription = 'Contabilidade mensal e folha para empresas do Boa Vista, em Curitiba. Saiba o que comparar antes de trocar de escritório. A sede da DSM fica no Bacacheri.';
   const getPageTitle = () => {
+    if (isBoaVista) return 'Contabilidade no Boa Vista, Curitiba | DSM Contabilidade';
     if (isBacacheri) return 'Contabilidade no Bacacheri, Curitiba | DSM Contabilidade';
     if (location.type === 'estado') {
       return `Contabilidade em ${location.name} | Abertura de Empresa Fácil — DSM`;
@@ -124,6 +128,7 @@ export default function LocationPage() {
   };
 
   const getSubHeading = () => {
+    if (isBoaVista) return boaVistaDescription;
     if (isBacacheri) return 'Contabilidade para empresas no Bacacheri, com atendimento na sede da DSM em Curitiba. Converse sobre abertura, troca de contador ou organização das rotinas da sua empresa.';
     if (location.type === 'estado') {
       return `Atendimento contábil completo e abertura simplificada de empresas para empresários em qualquer município de ${location.name}.`;
@@ -135,7 +140,7 @@ export default function LocationPage() {
   };
 
   const formattedWhatsAppContact = `https://api.whatsapp.com/send?phone=5541991430464&text=${encodeURIComponent(
-    `Olá Davy Santos Morais! Vi a página de atendimento exclusivo para *${location.name}* e gostaria de solicitar uma consultoria para abertura ou migração de contabilidade da minha empresa.`
+    isBoaVista ? 'Olá! Vi a página da DSM para o Boa Vista e gostaria de conversar sobre contabilidade da minha empresa.' : `Olá Davy Santos Morais! Vi a página de atendimento exclusivo para *${location.name}* e gostaria de solicitar uma consultoria para abertura ou migração de contabilidade da minha empresa.`
   )}`;
 
   return (
@@ -144,7 +149,7 @@ export default function LocationPage() {
       {/* 1. Enhanced dynamic SEO tags injected dynamically */}
       <EnhancedSEO 
         title={getPageTitle()}
-        description={location.description}
+        description={isBoaVista ? boaVistaDescription : location.description}
         keywords={location.keywords}
         locationName={location.name}
       />
@@ -163,31 +168,31 @@ export default function LocationPage() {
             <div className="lg:col-span-8 space-y-6">
               <div className="inline-flex items-center gap-2 bg-blue-100 border border-blue-200 text-blue-800 font-bold px-3 py-1 rounded-full text-xs">
                 <MapPin size={12} className="text-red-500 animate-pulse" />
-                <span>{isBacacheri ? 'SEDE DA DSM NO BACACHERI' : `ATENDIMENTO EXCLUSIVO EM ${location.name.toUpperCase()}`}</span>
+                <span>{isBacacheri ? 'SEDE DA DSM NO BACACHERI' : isBoaVista ? 'ATENDIMENTO AO BOA VISTA • SEDE NO BACACHERI' : `ATENDIMENTO EXCLUSIVO EM ${location.name.toUpperCase()}`}</span>
               </div>
               
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 font-display tracking-tight leading-tight">
-                {isBacacheri ? <>Contabilidade no <span className="text-blue-700">Bacacheri</span>, Curitiba</> : <>Escritório de Contabilidade Especializado em <span className="text-blue-700">{location.name}</span></>}
+                {isBacacheri ? <>Contabilidade no <span className="text-blue-700">Bacacheri</span>, Curitiba</> : isBoaVista ? <>Contabilidade no <span className="text-blue-700">Boa Vista</span>, Curitiba</> : <>Escritório de Contabilidade Especializado em <span className="text-blue-700">{location.name}</span></>}
               </h1>
               
               <p className="text-lg sm:text-xl text-slate-650 max-w-3xl font-light leading-relaxed">
-                {getSubHeading()}{!isBacacheri && ' Aliamos tecnologia de ponta com um acompanhamento próximo para simplificar as rotinas de constituição, folha e impostos de sua marca.'}
+                {getSubHeading()}{!isReviewedLocal && ' Aliamos tecnologia de ponta com um acompanhamento próximo para simplificar as rotinas de constituição, folha e impostos de sua marca.'}
               </p>
 
               {/* Unique stats bar layout */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 text-xs sm:text-sm">
                 <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
-                  <span className="text-slate-500 block mb-0.5">{isBacacheri ? 'Primeira conversa:' : 'Contador Exclusivo:'}</span>
-                  <span className="text-slate-900 font-extrabold text-base block">{isBacacheri ? 'Escopo da empresa' : 'Sim, Incluso!'}</span>
+                  <span className="text-slate-500 block mb-0.5">{isReviewedLocal ? 'Primeira conversa:' : 'Contador Exclusivo:'}</span>
+                  <span className="text-slate-900 font-extrabold text-base block">{isBoaVista ? 'Rotinas da empresa' : isBacacheri ? 'Escopo da empresa' : 'Sim, Incluso!'}</span>
                 </div>
                 <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
-                  <span className="text-slate-500 block mb-0.5">{isBacacheri ? 'Para novos negócios:' : 'Tempo de Abertura:'}</span>
-                  <span className="text-green-700 font-extrabold text-base block">{isBacacheri ? 'Abertura e orientação' : 'A partir de 24h'}</span>
+                  <span className="text-slate-500 block mb-0.5">{isBoaVista ? 'Para quem vai trocar:' : isBacacheri ? 'Para novos negócios:' : 'Tempo de Abertura:'}</span>
+                  <span className="text-green-700 font-extrabold text-base block">{isBoaVista ? 'Escopo e transição' : isBacacheri ? 'Abertura e orientação' : 'A partir de 24h'}</span>
                 </div>
                 <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs col-span-2 sm:col-span-1">
-                  <span className="text-slate-500 block mb-0.5">Proximidade Bacacheri:</span>
+                  <span className="text-slate-500 block mb-0.5">{isBoaVista ? 'Escritório da DSM:' : 'Proximidade Bacacheri:'}</span>
                   <span className="text-blue-700 font-extrabold text-base block">
-                    {isBacacheri || location.distanceFromDSM === 0 ? 'Sede no bairro' : `~${location.distanceFromDSM} km de distância`}
+                    {isBoaVista ? 'Sede no Bacacheri' : isBacacheri || location.distanceFromDSM === 0 ? 'Sede no bairro' : `~${location.distanceFromDSM} km de distância`}
                   </span>
                 </div>
               </div>
@@ -196,9 +201,9 @@ export default function LocationPage() {
             {/* Side CTA Card */}
             <div className="lg:col-span-4 bg-gradient-to-br from-blue-900 to-indigo-950 border border-blue-800/40 rounded-2xl p-6 shadow-2xl text-center space-y-4">
               <Building2 className="mx-auto text-blue-300" size={32} />
-              <h3 className="text-lg font-bold text-white uppercase tracking-wider">{isBacacheri ? 'Converse com a DSM' : 'Abertura Grátis de CNPJ'}</h3>
+              <h3 className="text-lg font-bold text-white uppercase tracking-wider">{isReviewedLocal ? 'Converse com a DSM' : 'Abertura Grátis de CNPJ'}</h3>
               <p className="text-xs text-blue-100">
-                {isBacacheri ? 'Conte em que fase está seu negócio e receba orientação sobre o escopo e os próximos passos.' : <>Garantimos a constituição acelerada de sua microempresa ou MEI em <strong>{location.name}</strong> contratando qualquer plano de assessoria contábil mensal!</>}
+                {isBoaVista ? 'Conte quais rotinas você precisa incluir na proposta: contabilidade mensal, folha ou ambas.' : isBacacheri ? 'Conte em que fase está seu negócio e receba orientação sobre o escopo e os próximos passos.' : <>Garantimos a constituição acelerada de sua microempresa ou MEI em <strong>{location.name}</strong> contratando qualquer plano de assessoria contábil mensal!</>}
               </p>
               <a
                 href={formattedWhatsAppContact}
@@ -207,7 +212,7 @@ export default function LocationPage() {
                 className="w-full bg-[#0052ff] hover:bg-[#003ecc] text-white font-black py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-transform hover:scale-102 text-sm shadow-md cursor-pointer"
               >
                 <MessageSquare size={16} />
-                <span>{isBacacheri ? 'Pedir uma orientação' : 'Abrir Empresa Agora'}</span>
+                <span>{isReviewedLocal ? 'Pedir uma orientação' : 'Abrir Empresa Agora'}</span>
               </a>
               <span className="text-[10px] text-slate-300 block">Suporte desde 1982 em Curitiba e Região</span>
             </div>
@@ -223,7 +228,7 @@ export default function LocationPage() {
           
           <div className="space-y-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-display">
-              Por que a DSM Contabilidade é a escolha correta para {location.name}?
+              {isBoaVista ? 'Contabilidade para comércios e prestadores de serviços do Boa Vista' : <>Por que a DSM Contabilidade é a escolha correta para {location.name}?</>}
             </h2>
 
             {isBacacheri && <section aria-labelledby="primeira-conversa-bacacheri" className="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6">
@@ -236,6 +241,16 @@ export default function LocationPage() {
               <p className="mt-3 text-sm text-slate-700">Na primeira mensagem, não envie senhas nem documentos pessoais. A equipe indica o canal adequado se precisar desses dados.</p>
               <Link to="/abrir-empresa" className="mt-3 inline-flex min-h-11 items-center font-semibold text-blue-800 underline underline-offset-4">Ver o guia de abertura de empresa</Link>
             </section>}
+            {isBoaVista && <section aria-labelledby="troca-de-contador-boa-vista" className="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6">
+              <h3 id="troca-de-contador-boa-vista" className="scroll-mt-28 text-lg font-bold text-slate-900">Antes de trocar de contador no Boa Vista</h3>
+              <p className="mt-2 text-sm text-slate-700">Compare o que está incluído na proposta, não só a mensalidade.</p>
+              <ul className="mt-3 list-disc space-y-3 pl-5 text-sm leading-relaxed text-slate-700">
+                <li><strong>Rotinas que sua empresa usa:</strong> Liste notas fiscais, conciliação bancária e folha. Pergunte quais dessas rotinas estão incluídas e o que seria cobrado à parte.</li>
+                <li><strong>Mês de transição:</strong> Confirme com os dois escritórios quem cuida do fechamento em andamento, quais arquivos precisam ser entregues e quando começa o novo atendimento.</li>
+                <li><strong>Canal de envio:</strong> Combine o canal para entregar documentos e histórico. Na primeira mensagem, basta resumir a atividade e a necessidade, sem mandar senhas nem documentos pessoais.</li>
+              </ul>
+              <Link to="/contabilidade-em/curitiba/bairro-bacacheri" className="mt-3 inline-flex min-h-11 items-center font-semibold text-blue-800 underline underline-offset-4">Conhecer a sede da DSM no Bacacheri</Link>
+            </section>}
             {/* Localized Semantic SEO Trust Card */}
             <div className="bg-white rounded-2xl overflow-hidden border border-slate-200 p-3 sm:p-4 shadow-md">
               <img 
@@ -246,12 +261,12 @@ export default function LocationPage() {
                 referrerPolicy="no-referrer"
               />
               <p className="text-[11px] text-slate-500 text-center mt-2.5 font-bold uppercase tracking-wider">
-                {isBacacheri ? 'Atendimento contábil no Bacacheri' : <>Assessoria Credenciada para empresas em {location.name} — CRC/PR Ouvidoria Ativa</>}
+                {isBoaVista ? 'DSM Contabilidade: sede no Bacacheri, Curitiba' : isBacacheri ? 'Atendimento contábil no Bacacheri' : <>Assessoria Credenciada para empresas em {location.name} — CRC/PR Ouvidoria Ativa</>}
               </p>
             </div>
             
             <p className="text-base text-slate-650 leading-relaxed pt-2">
-              {isBacacheri ? 'A DSM tem sede no Edifício Marsala. Na primeira conversa, informe em que fase está sua empresa e quais rotinas precisa organizar.' : <>O mercado contábil de <strong>{location.name}</strong> e Curitiba exige respostas imediatas e consultores fiscais que conheçam de perto as regras das prefeituras municipais, alvarás locais e obrigações federativas. Na DSM, abolimos as centrais de atendimento automatizado.</>}
+              {isBoaVista ? 'A DSM atende empresas do Boa Vista a partir de sua sede no Bacacheri. Para atendimento presencial, combine com a equipe antes de ir.' : isBacacheri ? 'A DSM tem sede no Edifício Marsala. Na primeira conversa, informe em que fase está sua empresa e quais rotinas precisa organizar.' : <>O mercado contábil de <strong>{location.name}</strong> e Curitiba exige respostas imediatas e consultores fiscais que conheçam de perto as regras das prefeituras municipais, alvarás locais e obrigações federativas. Na DSM, abolimos as centrais de atendimento automatizado.</>}
             </p>
 
             <ul className="space-y-4">
@@ -259,21 +274,21 @@ export default function LocationPage() {
                 <CheckCircle className="text-green-600 shrink-0 mt-1" size={18} />
                 <div>
                   <h4 className="font-bold text-slate-900 text-base">Atendimento Humanizado de Verdade</h4>
-                  <p className="text-sm text-slate-600">{isBacacheri ? 'Use o WhatsApp para explicar sua necessidade e combinar o atendimento com a equipe.' : 'Você fala com um contador dedicado que estuda o seu negócio e responde suas dúvidas pelo WhatsApp em minutos.'}</p>
+                  <p className="text-sm text-slate-600">{isReviewedLocal ? 'Use o WhatsApp para explicar sua necessidade e combinar o atendimento com a equipe.' : 'Você fala com um contador dedicado que estuda o seu negócio e responde suas dúvidas pelo WhatsApp em minutos.'}</p>
                 </div>
               </li>
               <li className="flex gap-3">
                 <CheckCircle className="text-green-600 shrink-0 mt-1" size={18} />
                 <div>
-                  <h4 className="font-bold text-slate-900 text-base">{isBacacheri ? 'Planejamento da abertura' : 'Formalização Sem Custos Desnecessários'}</h4>
-                  <p className="text-sm text-slate-600">{isBacacheri ? 'Descreva as atividades previstas, a estrutura do negócio e o endereço para discutir as etapas da abertura.' : 'Te orientamos a escolher a classificação tributária correta (Simples Nacional, Lucro Presumido) para evitar pagamento excessivo de impostos.'}</p>
+                  <h4 className="font-bold text-slate-900 text-base">{isBoaVista ? 'Se ainda vai abrir a empresa' : isBacacheri ? 'Planejamento da abertura' : 'Formalização Sem Custos Desnecessários'}</h4>
+                  <p className="text-sm text-slate-600">{isReviewedLocal ? 'Descreva as atividades previstas, a estrutura do negócio e o endereço para discutir as etapas da abertura.' : 'Te orientamos a escolher a classificação tributária correta (Simples Nacional, Lucro Presumido) para evitar pagamento excessivo de impostos.'}</p>
                 </div>
               </li>
               <li className="flex gap-3">
                 <CheckCircle className="text-green-600 shrink-0 mt-1" size={18} />
                 <div>
                   <h4 className="font-bold text-slate-900 text-base">Contabilidade Digital com Suporte Físico</h4>
-                  <p className="text-sm text-slate-600">Nossa plataforma digital permite despachar e gerir documentos online, mas nossa sede no Bacacheri, no Edifício Marsala, está sempre de portas abertas para recebê-lo.</p>
+                  <p className="text-sm text-slate-600">{isBoaVista ? 'Para documentos e reuniões, confirme o canal de atendimento. O escritório fica no Edifício Marsala, no Bacacheri.' : 'Nossa plataforma digital permite despachar e gerir documentos online, mas nossa sede no Bacacheri, no Edifício Marsala, está sempre de portas abertas para recebê-lo.'}</p>
                 </div>
               </li>
             </ul>

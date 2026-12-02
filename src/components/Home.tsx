@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Building2, Calculator, CalendarDays, ClipboardCheck, MapPin, MessageSquare, Phone, Search, Users } from 'lucide-react';
 import { getAllLocations } from '../data/locations';
+import accountingHistory from '../data/accountingHistory.json';
 import EnhancedSEO from './EnhancedSEO';
 import './dsm-home.css';
 
@@ -120,6 +121,14 @@ export default function Home() {
             <p>O WhatsApp abrirá com o texto pronto. Você revisa e decide se quer enviar.</p>
             <button className="dsm-btn dsm-btn-whatsapp" type="submit"><MessageSquare aria-hidden="true" size={20} /> Preparar mensagem no WhatsApp</button>
           </form>
+        </div>
+      </section>
+      <section className="dsm-wrap dsm-section" aria-labelledby="dsm-blog-heading">
+        <div className="dsm-section-intro">
+          <span className="dsm-eyebrow">Blog da DSM Contabilidade</span>
+          <h2 id="dsm-blog-heading">{accountingHistory.title}</h2>
+          <p>Entenda como a forma de prestar contas mudou, dos registros em argila às ferramentas digitais usadas no Brasil.</p>
+          <Link className="dsm-inline-link" to={'/' + accountingHistory.slug}>Ler a história da contabilidade <ArrowRight aria-hidden="true" size={18} /></Link>
         </div>
       </section>
       <section className="dsm-wrap dsm-section dsm-faq" aria-labelledby="dsm-duvidas-heading"><div className="dsm-section-intro"><span className="dsm-eyebrow">Antes de decidir</span><h2 id="dsm-duvidas-heading">Dúvidas frequentes</h2></div><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>

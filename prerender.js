@@ -346,6 +346,10 @@ async function runPrerender() {
         <p>Rua Deputado Atílio de Almeida Barbosa, 76, Bacacheri, Curitiba – PR.</p>
         <p>Consulte o atendimento em <a href="/contabilidade-em/curitiba/bairro-bacacheri">Bacacheri</a>, <a href="/contabilidade-em/curitiba/bairro-agua-verde">Água Verde</a>, <a href="/contabilidade-em/curitiba/bairro-batel">Batel</a> ou confira o <a href="/mapa-do-site">mapa do site</a>.</p>
       </section>
+      <section aria-labelledby="dsm-blog-heading">
+        <h2 id="dsm-blog-heading">Blog da DSM Contabilidade</h2>
+        <p><a href="/blog">Ver artigos e guias de contabilidade</a> · <a href="/${history.slug}">Leia: ${history.title}</a></p>
+      </section>
       <section>
         <h2>Dúvidas frequentes</h2>
         <h3>O que eu preciso informar no primeiro contato?</h3>

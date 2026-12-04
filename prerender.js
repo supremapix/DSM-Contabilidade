@@ -299,6 +299,15 @@ async function runPrerender() {
         </ul>
         <p>Na primeira mensagem, não envie senhas nem documentos pessoais. A equipe indica o canal adequado se precisar desses dados.</p>
         <p><a href="/abrir-empresa">Ver o guia de abertura de empresa</a></p>
+      </section>
+      <section aria-labelledby="atendimento-mensal">
+        <h2 id="atendimento-mensal">Como combinar o atendimento mensal</h2>
+        <p>Uma conversa inicial ajuda a separar o que sua empresa já faz do que precisa delegar. Combine a proposta antes de repassar documentos.</p>
+        <dl><dt><strong>Se você já emite notas</strong></dt><dd>Faça uma lista dos tipos de venda ou serviço, das formas de receber e de quem emite as notas. Pergunte como será a conferência mensal e o que você precisa enviar.</dd>
+        <dt><strong>Se você tem funcionários</strong></dt><dd>Informe quantas pessoas trabalham na empresa e quem registra ponto, férias e mudanças de horário. Combine quem informa essas ocorrências e quem devolve a folha para conferência.</dd>
+        <dt><strong>Se você vai trocar de escritório</strong></dt><dd>Confirme quem fica responsável pelo último mês, quais relatórios ficam com a empresa e quem será seu contato no primeiro fechamento com a DSM.</dd></dl>
+        <p>Se preferir conversar presencialmente, confirme o horário antes de ir à sede no Edifício Marsala, na Rua Deputado Atílio de Almeida Barbosa, 76, Bacacheri.</p>
+        <p><a href="/contato">Ver os contatos e como chegar</a></p>
       </section>` : route.path === 'abrir-empresa' ? `
       <h2>O que ter em mãos na primeira conversa</h2>
       <p>Descreva a atividade, a cidade e o endereço pretendido. Informe se haverá sócios ou empregados. Não envie documentos pessoais no primeiro contato.</p>

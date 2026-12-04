@@ -251,6 +251,17 @@ export default function LocationPage() {
               </ul>
               <Link to="/contabilidade-em/curitiba/bairro-bacacheri" className="mt-3 inline-flex min-h-11 items-center font-semibold text-blue-800 underline underline-offset-4">Conhecer a sede da DSM no Bacacheri</Link>
             </section>}
+            {isBacacheri && <section aria-labelledby="atendimento-mensal" className="rounded-2xl border border-blue-200 bg-white p-5 sm:p-6">
+              <h3 id="atendimento-mensal" className="scroll-mt-28 text-xl font-bold text-slate-900">Como combinar o atendimento mensal</h3>
+              <p className="mt-2 text-base leading-relaxed text-slate-700">Uma conversa inicial ajuda a separar o que sua empresa já faz do que precisa delegar. Combine a proposta antes de repassar documentos.</p>
+              <dl className="mt-4 space-y-4 border-l-2 border-blue-200 pl-4 text-base leading-relaxed text-slate-700">
+                <div><dt className="font-bold text-slate-900">Se você já emite notas</dt><dd>Faça uma lista dos tipos de venda ou serviço, das formas de receber e de quem emite as notas. Pergunte como será a conferência mensal e o que você precisa enviar.</dd></div>
+                <div><dt className="font-bold text-slate-900">Se você tem funcionários</dt><dd>Informe quantas pessoas trabalham na empresa e quem registra ponto, férias e mudanças de horário. Combine quem informa essas ocorrências e quem devolve a folha para conferência.</dd></div>
+                <div><dt className="font-bold text-slate-900">Se você vai trocar de escritório</dt><dd>Confirme quem fica responsável pelo último mês, quais relatórios ficam com a empresa e quem será seu contato no primeiro fechamento com a DSM.</dd></div>
+              </dl>
+              <p className="mt-4 text-base leading-relaxed text-slate-700">Se preferir conversar presencialmente, confirme o horário antes de ir à sede no Edifício Marsala, na Rua Deputado Atílio de Almeida Barbosa, 76, Bacacheri.</p>
+              <Link to="/contato" className="mt-3 inline-flex min-h-11 items-center font-semibold text-blue-800 underline underline-offset-4">Ver os contatos e como chegar</Link>
+            </section>}
             {/* Localized Semantic SEO Trust Card */}
             <div className="bg-white rounded-2xl overflow-hidden border border-slate-200 p-3 sm:p-4 shadow-md">
               <img 

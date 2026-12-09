@@ -18,6 +18,7 @@ import AboutPage from './components/AboutPage';
 import SitemapPage from './components/SitemapPage';
 import AccountingEditorial from './components/AccountingEditorial';
 import accountingHistory from './data/accountingHistory.json';
+import trocarDeContador from './data/trocarDeContador.json';
 import FloatingShare from './components/FloatingShare';
 
 // Scroll to top on route navigate
@@ -115,7 +116,8 @@ export default function App() {
               {/* Complete catalog of pages and locations */}
               <Route path="/mapa-do-site" element={<SitemapPage />} />
               <Route path="/blog" element={<AccountingEditorial index />} />
-              <Route path={'/' + accountingHistory.slug} element={<AccountingEditorial />} />
+              <Route path={'/' + accountingHistory.slug} element={<AccountingEditorial post={accountingHistory} />} />
+              <Route path={'/' + trocarDeContador.slug} element={<AccountingEditorial post={trocarDeContador} />} />
 
               {/* Dynamic location routes supporting local SEO indexing - catch-all to route with maximum flexibility */}
               <Route path="/contabilidade-em/*" element={<LocationPage />} />

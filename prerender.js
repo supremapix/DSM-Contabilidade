@@ -6,6 +6,8 @@
 import fs from 'fs';
 import path from 'path';
 const history = JSON.parse(fs.readFileSync(new URL('./src/data/accountingHistory.json', import.meta.url), 'utf8'));
+const trocar = JSON.parse(fs.readFileSync(new URL('./src/data/trocarDeContador.json', import.meta.url), 'utf8'));
+const blogPosts = [trocar, history];
 
 // Helper to normalized slugify text matching src/data/locations.ts
 function slugify(text) {
@@ -186,7 +188,8 @@ async function runPrerender() {
 
   routes.push(
     { path: 'blog', title: 'Blog da DSM Contabilidade', description: 'Artigos e guias da DSM Contabilidade, no Bacacheri, Curitiba.', bodyTitle: 'Blog da DSM Contabilidade', keywords: 'blog de contabilidade, DSM, Curitiba', priority: '0.6' },
-    { path: history.slug, title: history.title + ' | DSM Contabilidade', description: history.description, bodyTitle: history.title, keywords: 'história da contabilidade, Pacioli, Sped', priority: '0.6', history: true },
+    { path: history.slug, title: history.title + ' | DSM Contabilidade', description: history.description, bodyTitle: history.title, keywords: 'história da contabilidade, Pacioli, Sped', priority: '0.6', post: history },
+    { path: trocar.slug, title: trocar.title + ' | DSM Contabilidade', description: trocar.description, bodyTitle: trocar.title, keywords: 'trocar de contador Curitiba, troca de escritório contábil, contador Bacacheri', priority: '0.7', post: trocar },
   );
 
   // Pre-render pages loop
@@ -237,19 +240,21 @@ async function runPrerender() {
       "url": canonicalUrl
     };
 
-    const seoImage = route.history ? history.base + history.image : 'https://img.dsmcontabilidade.digital/cartao-contador.png';
-    const extraHead = route.history ?
+    const seoImage = route.post ? route.post.base + route.post.image : 'https://img.dsmcontabilidade.digital/cartao-contador.png';
+    const extraHead = route.post ?
       '<meta name="robots" content="index,follow,max-image-preview:large" />' +
-      '<meta property="og:image:width" content="' + history.width + '" />' +
-      '<meta property="og:image:height" content="' + history.height + '" />' +
-      '<meta property="og:image:alt" content="' + history.alt + '" />' +
+      '<meta property="og:image:width" content="' + route.post.width + '" />' +
+      '<meta property="og:image:height" content="' + route.post.height + '" />' +
+      '<meta property="og:image:alt" content="' + route.post.alt + '" />' +
       '<script type="application/ld+json">' + JSON.stringify({
         '@context': 'https://schema.org', '@type': 'BlogPosting',
-        headline: history.title, description: history.description, datePublished: history.date,
+        headline: route.post.title, description: route.post.description, datePublished: route.post.date,
         image: [seoImage], mainEntityOfPage: canonicalUrl,
-        author: { '@type': 'Organization', name: 'DSM Contabilidade', url: history.base },
-        publisher: { '@type': 'Organization', name: 'DSM Contabilidade', url: history.base }, inLanguage: 'pt-BR'
-      }) + '</script>' : '';
+        author: { '@type': 'Organization', name: 'DSM Contabilidade', url: route.post.base },
+        publisher: { '@type': 'Organization', name: 'DSM Contabilidade', url: route.post.base }, inLanguage: 'pt-BR'
+      }) + '</script>' +
+      '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Início', item: route.post.base + '/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: route.post.base + '/blog' }, { '@type': 'ListItem', position: 3, name: route.post.title, item: canonicalUrl } ] }) + '</script>' +
+      (route.post.faq ? '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: route.post.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) + '</script>' : '') : '';
 
     // Compile customized head insertions
     const customHead = `
@@ -263,7 +268,7 @@ async function runPrerender() {
   <link rel="apple-touch-icon" href="https://contadoremcuritiba.dsmcontabilidade.digital/assets/images/dsm-contabilidade-bacacheri-em-curitiba-96x96.png" />
   <link rel="shortcut icon" href="https://contadoremcuritiba.dsmcontabilidade.digital/assets/images/dsm-contabilidade-bacacheri-em-curitiba-96x96.png" />
 
-  <meta property="og:type" content="${route.history ? 'article' : 'website'}" />
+  <meta property="og:type" content="${route.post ? 'article' : 'website'}" />
   <meta property="og:title" content="${route.title}" />
   <meta property="og:description" content="${route.description}" />
   <meta property="og:url" content="${canonicalUrl}" />
@@ -327,14 +332,14 @@ async function runPrerender() {
       <p><a href="/contabilidade-em/curitiba/bairro-bacacheri">Bacacheri</a> · <a href="/contabilidade-em/curitiba/bairro-agua-verde">Água Verde</a> · <a href="/contabilidade-em/regiao-metropolitana/pinhais">Pinhais</a></p>
       ` : '';
     // Static body to put inside <div id="root"> so bots see content on Ctrl+U
-    const editorialBody = route.history ?
+    const editorialBody = route.post ?
       '<nav aria-label="Você está aqui"><a href="/">Início</a> / <a href="/blog">Blog</a></nav>' +
-      '<article><h1>' + history.title + '</h1><p>' + history.deck + '</p><p>DSM Contabilidade · <time datetime="' + history.date + '">' + history.humanDate + '</time></p>' +
-      '<figure style="margin:1rem 0"><img style="width:100%;height:auto;border-radius:1rem" src="' + history.image + '" alt="' + history.alt + '" width="' + history.width +
-      '" height="' + history.height + '" fetchpriority="high" decoding="async"><figcaption>' + history.caption + '</figcaption></figure>' +
-      history.body + '<p><a href="/blog">Voltar ao blog</a></p></article>' :
-      '<h1>Blog da DSM Contabilidade</h1><article><h2><a href="/' + history.slug + '">' + history.title + '</a></h2><p>' + history.deck + '</p></article>';
-    const staticBodyText = route.history || route.path === 'blog' ?
+      '<article><h1>' + route.post.title + '</h1><p>' + route.post.deck + '</p><p>DSM Contabilidade · <time datetime="' + route.post.date + '">' + route.post.humanDate + '</time></p>' +
+      '<figure style="margin:1rem 0"><img style="width:100%;height:auto;border-radius:1rem" src="' + route.post.image + '" alt="' + route.post.alt + '" width="' + route.post.width +
+      '" height="' + route.post.height + '" fetchpriority="high" decoding="async"><figcaption>' + route.post.caption + '</figcaption></figure>' +
+      route.post.body + '<p><a href="/blog">Voltar ao blog</a></p></article>' :
+      '<h1>Blog da DSM Contabilidade</h1>' + blogPosts.map(p => '<article><h2><a href="/' + p.slug + '">' + p.title + '</a></h2><p>' + p.deck + '</p></article>').join('');
+    const staticBodyText = route.post || route.path === 'blog' ?
       '<main id="root-static" style="margin:0 auto;max-width:900px;padding:clamp(1rem,5vw,3rem);font:1rem/1.7 system-ui;color:#0d1e3d">' + editorialBody + '</main>' : route.path === '' ? `
     <main id="root-static" style="color:#12234a;background:#f7faff;padding:clamp(1.25rem,5vw,5rem);font-family:system-ui,sans-serif;line-height:1.6">
       <p>Bacacheri · Curitiba</p>
@@ -357,7 +362,7 @@ async function runPrerender() {
       </section>
       <section aria-labelledby="dsm-blog-heading">
         <h2 id="dsm-blog-heading">Blog da DSM Contabilidade</h2>
-        <p><a href="/blog">Ver artigos e guias de contabilidade</a> · <a href="/${history.slug}">Leia: ${history.title}</a></p>
+        <p><a href="/blog">Ver artigos e guias de contabilidade</a> · <a href="/${trocar.slug}">Leia: ${trocar.title}</a> · <a href="/${history.slug}">Leia: ${history.title}</a></p>
       </section>
       <section>
         <h2>Dúvidas frequentes</h2>
@@ -424,6 +429,7 @@ async function runPrerender() {
     const loc = `https://www.dsmcontabilidade.digital/${route.path}`;
     sitemapXml += `  <url>\n`;
     sitemapXml += `    <loc>${loc}</loc>\n`;
+    sitemapXml += `    <lastmod>${route.post ? route.post.date : new Date().toISOString().slice(0, 10)}</lastmod>\n`;
     sitemapXml += `    <changefreq>weekly</changefreq>\n`;
     sitemapXml += `    <priority>${route.priority}</priority>\n`;
     sitemapXml += `  </url>\n`;

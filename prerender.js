@@ -95,7 +95,7 @@ async function runPrerender() {
   routes.push({
     path: 'abrir-empresa',
     title: 'Abertura de empresa em Curitiba | DSM Contabilidade',
-    description: 'Entenda como começar a abrir sua empresa em Curitiba, quais informações reunir e a diferença entre a formalização de MEI e o serviço contábil.',
+    description: 'Abertura de empresa em Curitiba com preço excelente e ótimo custo-benefício. Atendimento também para MEI e contrato por tempo indeterminado, sem fidelidade.',
     keywords: 'abertura de empresa em Curitiba, abrir CNPJ Curitiba, consulta prévia Curitiba, Jucepar, formalização MEI',
     bodyTitle: 'Abertura de empresa em Curitiba',
     priority: '0.9'
@@ -324,8 +324,16 @@ async function runPrerender() {
       <h2>O que ter em mãos na primeira conversa</h2>
       <p>Descreva a atividade, a cidade e o endereço pretendido. Informe se haverá sócios ou empregados. Não envie documentos pessoais no primeiro contato.</p>
       <p>Em Curitiba, veja quando se aplica a <a href="https://servicos.curitiba.pr.gov.br/consulta-previa-de-viabilidade-cpv-online/199">Consulta Prévia de Viabilidade</a>.</p>
+      <h2>Abertura de empresas com ótimo custo-benefício</h2>
+      <p>A DSM faz a abertura de empresas com preço excelente e ótimo custo-benefício. Peça uma proposta discriminando honorários e eventuais taxas de registro.</p>
       <h2>Formalização do MEI e serviços contábeis</h2>
-      <p>Quem se enquadra pode se formalizar gratuitamente no <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei">Portal do Empreendedor</a>. Isso é diferente de contratar assessoria contábil. Para os atos aplicáveis no Paraná, consulte a <a href="https://www.juntacomercial.pr.gov.br/Pagina/Tabela-de-precos">tabela da Junta Comercial</a>.</p>
+      <p>Quem se enquadra pode se formalizar gratuitamente no <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei">Portal do Empreendedor</a>. Isso é diferente de contratar assessoria contábil. A DSM também trabalha com MEI e faz o serviço de atendimento para o microempreendedor individual. Para os atos aplicáveis no Paraná, consulte a <a href="https://www.juntacomercial.pr.gov.br/Pagina/Tabela-de-precos">tabela da Junta Comercial</a>.</p>
+      <h2>Contrato por tempo indeterminado, sem fidelidade</h2>
+      <p>O contrato de prestação de serviço entre a DSM Contabilidade e o cliente é assinado por tempo indeterminado e pode ser rescindido por ambas as partes a qualquer momento.</p>
+      <h2>Geração de todos os impostos</h2>
+      <p>A DSM faz a geração e a apuração de todos os impostos das empresas atendidas, dentro da rotina contábil e fiscal.</p>
+      <h2>Departamento pessoal e folha de pagamento</h2>
+      <p>A DSM tem um setor de departamento pessoal que faz a folha de pagamento para todas as empresas atendidas, com atendimento completo à folha da equipe.</p>
       <h2>Qual o prazo para abrir a empresa?</h2>
       <p>O prazo varia conforme o tipo de empresa, a documentação e a análise dos órgãos envolvidos. Converse com a DSM sobre a sua situação.</p>
       ` : route.path === 'contato' ? `
@@ -361,10 +369,10 @@ async function runPrerender() {
       <section>
         <h2>O que você precisa resolver?</h2>
         <ul>
-          <li><a href="/abrir-empresa">Abertura de empresas</a>: saiba quais informações reunir antes de formalizar o negócio.</li>
+          <li><a href="/abrir-empresa">Abertura de empresas</a>: preço excelente e ótimo custo-benefício; atendimento também para MEI. Contrato por tempo indeterminado, sem fidelidade.</li>
           <li><a href="/contato">Contabilidade mensal</a>: organize documentos e entregas, ou converse sobre trocar de contador.</li>
-          <li><a href="/contato">Consultoria fiscal</a>: esclareça dúvidas sobre tributos, enquadramento e obrigações.</li>
-          <li><a href="/contato">Departamento pessoal e folha</a>: organize admissões, férias e informações da equipe.</li>
+          <li><a href="/contato">Consultoria fiscal</a>: geração e apuração de todos os impostos da empresa e orientação sobre tributos e obrigações.</li>
+          <li><a href="/contato">Departamento pessoal e folha</a>: setor de departamento pessoal que faz a folha de pagamento para todas as empresas atendidas.</li>
         </ul>
       </section>
       <section>

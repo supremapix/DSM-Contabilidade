@@ -14,10 +14,10 @@ const heading = 'Contabilidade em Curitiba para abrir e cuidar da sua empresa';
 const description = 'DSM Contabilidade no Bacacheri, Curitiba: abertura de empresas, contabilidade mensal, consultoria fiscal e folha de pagamento. Fale com Davy Santos Morais.';
 const serviceAnchors: Record<string, string> = { contabilidade: 'contabilidade-mensal', fiscal: 'regularizacao', folha: 'folha-pagamento' };
 const services = [
-  { id: 'abertura', title: 'Abertura de empresas', intro: 'Quer tirar sua empresa do papel? Entenda quais informações reunir e os passos para formalizar o seu negócio.', action: 'Entender a abertura de empresa', url: '/abrir-empresa', alt: 'Ilustração de empreendedor organizando documentos para abrir uma empresa', Icon: Building2 },
+  { id: 'abertura', title: 'Abertura de empresas', intro: 'Quer tirar sua empresa do papel? Abertura de empresas com preço excelente e ótimo custo-benefício — entenda os passos para formalizar o seu negócio, inclusive como MEI.', action: 'Entender a abertura de empresa', url: '/abrir-empresa', alt: 'Ilustração de empreendedor organizando documentos para abrir uma empresa', Icon: Building2 },
   { id: 'contabilidade', title: 'Contabilidade mensal', intro: 'Já tem CNPJ? Organize a rotina de documentos e entregas ou saiba como trocar de contador sem perder o histórico.', action: 'Solicitar contabilidade mensal', url: '#contato-principal', alt: 'Ilustração de calendário e documentos de uma rotina contábil mensal', Icon: CalendarDays },
-  { id: 'fiscal', title: 'Consultoria fiscal', intro: 'Converse sobre dúvidas de tributos, enquadramento e obrigações. A orientação depende da atividade e da situação da empresa.', action: 'Conversar sobre tributos', url: '#contato-principal', alt: 'Ilustração de contador explicando informações fiscais a uma cliente', Icon: Calculator },
-  { id: 'folha', title: 'Departamento pessoal e folha', intro: 'Planeje admissões e organize as informações da folha, das férias e dos desligamentos da sua equipe.', action: 'Conversar sobre folha de pagamento', url: '#contato-principal', alt: 'Ilustração de profissionais conferindo os registros da equipe', Icon: Users }
+  { id: 'fiscal', title: 'Consultoria fiscal', intro: 'Geração e apuração de todos os impostos da sua empresa, além de orientação sobre tributos, enquadramento e obrigações fiscais.', action: 'Conversar sobre tributos', url: '#contato-principal', alt: 'Ilustração de contador explicando informações fiscais a uma cliente', Icon: Calculator },
+  { id: 'folha', title: 'Departamento pessoal e folha', intro: 'Nosso setor de departamento pessoal faz a folha de pagamento para todas as empresas atendidas: admissões, férias, desligamentos e o atendimento completo à folha da sua equipe.', action: 'Conversar sobre folha de pagamento', url: '#contato-principal', alt: 'Ilustração de profissionais conferindo os registros da equipe', Icon: Users }
 ];
 const places = [
   { label: 'Bairros de Curitiba', items: [
@@ -87,7 +87,7 @@ export default function Home() {
           <ol>
             <li><span aria-hidden="true">01</span><div><h3>Conte o que precisa resolver</h3><p>Informe sua atividade, cidade e se já tem CNPJ.</p></div></li>
             <li><span aria-hidden="true">02</span><div><h3>Entenda o que será necessário</h3><p>Converse sobre documentos, etapas e prazos aplicáveis.</p></div></li>
-            <li><span aria-hidden="true">03</span><div><h3>Decida como seguir</h3><p>Peça uma proposta de acordo com o serviço de que precisa.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><h3>Decida como seguir</h3><p>Peça uma proposta de acordo com o serviço de que precisa. O contrato de prestação de serviço é por tempo indeterminado e pode ser rescindido por ambas as partes a qualquer momento — sem fidelidade.</p></div></li>
           </ol>
         </div>
       </section>

@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, Building2, Calculator, CalendarDays, ClipboardCh
 import { getAllLocations } from '../data/locations';
 import accountingHistory from '../data/accountingHistory.json';
 import EnhancedSEO from './EnhancedSEO';
+import faqData from '../data/faqs.json';
 import './dsm-home.css';
 
 const whatsapp = 'https://api.whatsapp.com/send?phone=5541991430464';
@@ -26,13 +27,7 @@ const places = [
     ['Pinhais', 'regiao-metropolitana/pinhais'], ['Colombo', 'regiao-metropolitana/colombo'], ['São José dos Pinhais', 'regiao-metropolitana/sao-jose-dos-pinhais'], ['Araucária', 'regiao-metropolitana/araucaria'], ['Fazenda Rio Grande', 'regiao-metropolitana/fazenda-rio-grande'], ['Campo Largo', 'regiao-metropolitana/campo-largo']
   ] }
 ];
-const faqs = [
-  ['O que eu preciso informar no primeiro contato?', 'Conte qual é a atividade, em que cidade pretende atuar e se já tem CNPJ. Se quer contratar alguém ou tem um prazo importante, mencione isso. Não precisa anexar documentos pessoais nesse primeiro contato.'],
-  ['Posso trocar de contador com a empresa em funcionamento?', 'Sim. Para organizar a transição, reúna as informações do seu CNPJ, identifique os próximos vencimentos e consulte quais documentos e registros precisam ser transferidos.'],
-  ['Quanto custa abrir uma empresa em Curitiba?', 'O orçamento depende das atividades, do tipo de empresa e das etapas necessárias. Peça a discriminação de honorários e eventuais taxas de registro antes de decidir.'],
-  ['A DSM atende quem é MEI?', 'Sim. Informe sua atividade e se a dúvida envolve formalização, guias, declaração anual ou mudança para outra categoria de empresa.'],
-  ['Onde fica o escritório da DSM?', 'O escritório fica na Rua Deputado Atílio de Almeida Barbosa, 76, no Bacacheri, em Curitiba. Se prefere conversar à distância, use o WhatsApp.']
-];
+const faqs = faqData.home;
 const normalize = (value: string) => value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 function Artwork({ name, alt, priority = false }: { name: string; alt: string; priority?: boolean }) {
@@ -52,7 +47,7 @@ export default function Home() {
 
   return (
     <div className="dsm-home">
-      <EnhancedSEO title="DSM Contabilidade | Escritório de Contabilidade no Bacacheri, Curitiba" description={description} />
+      <EnhancedSEO title="DSM Contabilidade | Escritório de Contabilidade no Bacacheri, Curitiba" description={description} faq={faqs} />
       <section className="dsm-hero" aria-labelledby="dsm-hero-heading">
         <div className="dsm-wrap dsm-hero-grid">
           <div className="dsm-hero-copy">
@@ -131,7 +126,7 @@ export default function Home() {
           <Link className="dsm-inline-link" to={'/' + accountingHistory.slug}>Ler a história da contabilidade <ArrowRight aria-hidden="true" size={18} /></Link>
         </div>
       </section>
-      <section className="dsm-wrap dsm-section dsm-faq" aria-labelledby="dsm-duvidas-heading"><div className="dsm-section-intro"><span className="dsm-eyebrow">Antes de decidir</span><h2 id="dsm-duvidas-heading">Dúvidas frequentes</h2></div><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
+      <section className="dsm-wrap dsm-section dsm-faq" aria-labelledby="dsm-duvidas-heading"><div className="dsm-section-intro"><span className="dsm-eyebrow">Antes de decidir</span><h2 id="dsm-duvidas-heading">Dúvidas frequentes</h2></div><div>{faqs.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
     </div>
   );
 }

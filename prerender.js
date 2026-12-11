@@ -7,6 +7,7 @@ import fs from 'fs';
 import path from 'path';
 const history = JSON.parse(fs.readFileSync(new URL('./src/data/accountingHistory.json', import.meta.url), 'utf8'));
 const trocar = JSON.parse(fs.readFileSync(new URL('./src/data/trocarDeContador.json', import.meta.url), 'utf8'));
+const faqData = JSON.parse(fs.readFileSync(new URL('./src/data/faqs.json', import.meta.url), 'utf8'));
 const blogPosts = [trocar, history];
 
 // Helper to normalized slugify text matching src/data/locations.ts
@@ -87,6 +88,7 @@ async function runPrerender() {
     description: 'DSM Contabilidade no Bacacheri, Curitiba: abertura de empresas, contabilidade mensal, consultoria fiscal e folha de pagamento. Fale com Davy Santos Morais.',
     keywords: 'contabilidade curitiba, abrir empresa curitiba, contador bacacheri, dsm contabilidade',
     bodyTitle: 'Contabilidade em Curitiba para abrir e cuidar da sua empresa',
+    faq: faqData.home,
     priority: '1.0'
   });
 
@@ -140,12 +142,16 @@ async function runPrerender() {
   OFFICIAL_BAIRROS.forEach(b => {
     const sede = b === 'Bacacheri';
     const boaVista = b === 'Boa Vista';
+    const aguaVerde = b === 'Água Verde';
+    const batel = b === 'Batel';
+    const reviewed = sede || boaVista || aguaVerde || batel;
     routes.push({
       path: `contabilidade-em/curitiba/bairro-${slugify(b)}`,
-      title: boaVista ? 'Contabilidade no Boa Vista, Curitiba | DSM Contabilidade' : sede ? 'Contabilidade no Bacacheri, Curitiba | DSM Contabilidade' : `Contabilidade e Abertura de Empresa no Bairro ${b} em Curitiba | DSM`,
-      description: boaVista ? 'Contabilidade mensal e folha para empresas do Boa Vista, em Curitiba. Saiba o que comparar antes de trocar de escritório. A sede da DSM fica no Bacacheri.' : sede ? 'Contabilidade para empresas no Bacacheri, com atendimento na sede da DSM em Curitiba. Converse sobre abertura, troca de contador ou organização das rotinas da sua empresa.' : `Buscando escritório de contabilidade qualificado no bairro ${b} em Curitiba PR? Atendimento próximo de contador exclusivo e abertura ágil de CNPJ pela DSM.`,
+      title: reviewed ? `Contabilidade no ${b}, Curitiba | DSM Contabilidade` : `Contabilidade e Abertura de Empresa no Bairro ${b} em Curitiba | DSM`,
+      description: boaVista ? 'Contabilidade mensal e folha para empresas do Boa Vista, em Curitiba. Saiba o que comparar antes de trocar de escritório. A sede da DSM fica no Bacacheri.' : aguaVerde ? 'Contabilidade mensal, consultoria fiscal e folha para empresas no Água Verde, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.' : batel ? 'Contabilidade mensal, consultoria fiscal e folha para empresas no Batel, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.' : sede ? 'Contabilidade para empresas no Bacacheri, com atendimento na sede da DSM em Curitiba. Converse sobre abertura, troca de contador ou organização das rotinas da sua empresa.' : `Buscando escritório de contabilidade qualificado no bairro ${b} em Curitiba PR? Atendimento próximo de contador exclusivo e abertura ágil de CNPJ pela DSM.`,
       keywords: `contabilidade ${b.toLowerCase()}, escritorio contabilidade ${b.toLowerCase()}, abrir empresa ${b.toLowerCase()}, contador ${b.toLowerCase()}`,
-      bodyTitle: boaVista ? 'Contabilidade no Boa Vista, Curitiba' : sede ? 'Contabilidade no Bacacheri, Curitiba' : `Atendimento Contábil Consultivo Exclusivo no Bairro ${b}`,
+      bodyTitle: reviewed ? `Contabilidade no ${b}, Curitiba` : `Atendimento Contábil Consultivo Exclusivo no Bairro ${b}`,
+      faq: faqData[slugify(b)],
       priority: '0.7'
     });
   });
@@ -241,6 +247,7 @@ async function runPrerender() {
     };
 
     const seoImage = route.post ? route.post.base + route.post.image : 'https://img.dsmcontabilidade.digital/cartao-contador.png';
+    const faqHead = route.faq ? '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: route.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) + '</script>' : '';
     const extraHead = route.post ?
       '<meta name="robots" content="index,follow,max-image-preview:large" />' +
       '<meta property="og:image:width" content="' + route.post.width + '" />' +
@@ -283,7 +290,7 @@ async function runPrerender() {
   <link rel="preconnect" href="https://api.whatsapp.com" />
   <script type="application/ld+json">${JSON.stringify(schemaIdentity)}</script>
   <script type="application/ld+json">${JSON.stringify(schemaPageDetails)}</script>
-  ${extraHead}
+  ${extraHead}${faqHead}
 `;
 
     const internalDetails = route.path === 'contabilidade-em/curitiba/bairro-boa-vista' ? `
@@ -331,6 +338,11 @@ async function runPrerender() {
       <h2>Atendimento em Curitiba e região</h2>
       <p><a href="/contabilidade-em/curitiba/bairro-bacacheri">Bacacheri</a> · <a href="/contabilidade-em/curitiba/bairro-agua-verde">Água Verde</a> · <a href="/contabilidade-em/regiao-metropolitana/pinhais">Pinhais</a></p>
       ` : '';
+    const faqSection = route.faq && route.path !== '' ? `
+      <section aria-labelledby="dsm-local-faq">
+        <h2 id="dsm-local-faq">Dúvidas frequentes</h2>
+        ${route.faq.map(f => `<h3>${f.q}</h3><p>${f.a}</p>`).join('')}
+      </section>` : '';
     // Static body to put inside <div id="root"> so bots see content on Ctrl+U
     const editorialBody = route.post ?
       '<nav aria-label="Você está aqui"><a href="/">Início</a> / <a href="/blog">Blog</a></nav>' +
@@ -366,10 +378,7 @@ async function runPrerender() {
       </section>
       <section>
         <h2>Dúvidas frequentes</h2>
-        <h3>O que eu preciso informar no primeiro contato?</h3>
-        <p>Conte qual é a atividade, em que cidade pretende atuar e se já tem CNPJ. Não precisa anexar documentos pessoais nesse primeiro contato.</p>
-        <h3>Quanto custa abrir uma empresa em Curitiba?</h3>
-        <p>O orçamento depende das atividades, do tipo de empresa e das etapas necessárias. Peça a discriminação de honorários e eventuais taxas de registro antes de decidir.</p>
+        ${faqData.home.map(f => `<h3>${f.q}</h3><p>${f.a}</p>`).join('')}
       </section>
     </main>
     ` : `
@@ -386,8 +395,9 @@ async function runPrerender() {
           <a href="https://api.whatsapp.com/send?phone=5541991430464" style="background-color: #16a34a; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">Falar com o Contador no WhatsApp: (41) 99143-0464</a>
         </div>
         
-        ${internalDetails || `<h2>Zelo, Credibilidade e Experiência</h2>
-        <p>A DSM Contabilidade se destaca em Curitiba e Região Metropolitana pelo atendimento humanizado de contador exclusivo, planejamento tributário protetivo e suporte total para constituição e regularização de empresas de todos os portes.</p>`}
+        ${internalDetails}
+        ${faqSection || (internalDetails ? '' : `<h2>Zelo, Credibilidade e Experiência</h2>
+        <p>A DSM Contabilidade se destaca em Curitiba e Região Metropolitana pelo atendimento humanizado de contador exclusivo, planejamento tributário protetivo e suporte total para constituição e regularização de empresas de todos os portes.</p>`)}
         
         <h3>Contato & Sede Física</h3>
         <p>Visite-nos no Condomínio do Edifício Marsala, R. Dep. Atílio de Almeida Barbosa, 76 - CEP 82560-460 - Bairro Bacacheri / Boa Vista, Curitiba - PR. Telefone Comercial: (41) 99143-0464.</p>

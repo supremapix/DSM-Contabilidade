@@ -215,7 +215,7 @@ export default function Header({ fontSizeLevel, onIncreaseFont, onDecreaseFont }
     </header>
 
     {/* Floating Menu Capsule - Stuck on the right side on Mobile */}
-    <div className="dsm-header-legacy-menu lg:hidden fixed bottom-24 right-4 z-40 select-none animate-fountain">
+    <div className="dsm-header-legacy-menu lg:hidden fixed bottom-44 right-4 z-40 select-none animate-fountain">
       {/* Dynamic Trigger Pill */}
       <button
         onClick={() => setIsOpen(true)}

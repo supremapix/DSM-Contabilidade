@@ -116,17 +116,20 @@ export default function LocationPage() {
   const isBoaVista = fullSlug === 'curitiba/bairro-boa-vista';
   const isAguaVerde = fullSlug === 'curitiba/bairro-agua-verde';
   const isBatel = fullSlug === 'curitiba/bairro-batel';
-  const isReviewedLocal = isBacacheri || isBoaVista || isAguaVerde || isBatel;
-  const localFaqs = isBacacheri ? faqData.bacacheri : isBoaVista ? faqData['boa-vista'] : isAguaVerde ? faqData['agua-verde'] : isBatel ? faqData.batel : undefined;
+  const reviewedLocalFaqs = ({ 'curitiba/bairro-centro': faqData.centro, 'curitiba/bairro-santa-felicidade': faqData['santa-felicidade'], 'curitiba/bairro-portao': faqData.portao, 'curitiba/bairro-pinheirinho': faqData.pinheirinho } as Record<string, typeof faqData.batel | undefined>)[fullSlug];
+  const isReviewedLocal = isBacacheri || isBoaVista || isAguaVerde || isBatel || !!reviewedLocalFaqs;
+  const localFaqs = isBacacheri ? faqData.bacacheri : isBoaVista ? faqData['boa-vista'] : isAguaVerde ? faqData['agua-verde'] : isBatel ? faqData.batel : reviewedLocalFaqs;
   const boaVistaDescription = 'Contabilidade mensal e folha para empresas do Boa Vista, em Curitiba. Saiba o que comparar antes de trocar de escritório. A sede da DSM fica no Bacacheri.';
   const aguaVerdeDescription = 'Contabilidade mensal, consultoria fiscal e folha para empresas no Água Verde, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.';
   const batelDescription = 'Contabilidade mensal, consultoria fiscal e folha para empresas no Batel, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.';
-  const reviewedDescription = isBoaVista ? boaVistaDescription : isAguaVerde ? aguaVerdeDescription : isBatel ? batelDescription : undefined;
+  const reviewedLocalDescription = ({ 'curitiba/bairro-centro': 'Contabilidade mensal, consultoria fiscal e folha para empresas no Centro de Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.', 'curitiba/bairro-santa-felicidade': 'Contabilidade, folha de pagamento e impostos para restaurantes e empresas no Santa Felicidade, em Curitiba. A sede da DSM fica no Bacacheri.', 'curitiba/bairro-portao': 'Contabilidade mensal, departamento pessoal e folha para empresas no Portão, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.', 'curitiba/bairro-pinheirinho': 'Contabilidade, atendimento para MEI e folha de pagamento para empresas no Pinheirinho, em Curitiba. A sede da DSM fica no Bacacheri.' } as Record<string, string | undefined>)[fullSlug];
+  const reviewedDescription = isBoaVista ? boaVistaDescription : isAguaVerde ? aguaVerdeDescription : isBatel ? batelDescription : reviewedLocalDescription;
   const getPageTitle = () => {
     if (isBoaVista) return 'Contabilidade no Boa Vista, Curitiba | DSM Contabilidade';
     if (isAguaVerde) return 'Contabilidade no Água Verde, Curitiba | DSM Contabilidade';
     if (isBatel) return 'Contabilidade no Batel, Curitiba | DSM Contabilidade';
     if (isBacacheri) return 'Contabilidade no Bacacheri, Curitiba | DSM Contabilidade';
+    if (reviewedLocalFaqs) return `Contabilidade no ${location.name}, Curitiba | DSM Contabilidade`;
     if (location.type === 'estado') {
       return `Contabilidade em ${location.name} | Abertura de Empresa Fácil — DSM`;
     }

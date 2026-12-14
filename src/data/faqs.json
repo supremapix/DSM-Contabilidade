@@ -232,5 +232,205 @@
       "q": "A DSM faz a geração de todos os impostos da empresa?",
       "a": "Sim. A DSM faz a geração e a apuração de todos os impostos das empresas atendidas, dentro da rotina contábil e fiscal, para você receber as guias organizadas e dentro dos prazos."
     }
+  ],
+  "centro": [
+    {
+      "q": "A DSM tem escritório no Centro?",
+      "a": "Não. A sede da DSM fica no Bacacheri, na Rua Deputado Atílio de Almeida Barbosa, 76, em Curitiba. Empresas do Centro são atendidas a partir dessa sede, à distância ou presencialmente com horário combinado. No Centro, onde se concentram comércio, escritórios e prestadores de serviço, o atendimento à distância agiliza o dia a dia de quem tem rotina intensa."
+    },
+    {
+      "q": "Como uma empresa do Centro contrata a DSM?",
+      "a": "O primeiro passo é chamar no WhatsApp (41) 99143-0464 resumindo a atividade, se já tem CNPJ e quais rotinas precisa organizar. A equipe responde com os próximos passos e combina o escopo do atendimento."
+    },
+    {
+      "q": "Quero abrir uma empresa no Centro. Por onde começo?",
+      "a": "Descreva a atividade — por exemplo, loja, escritório ou prestação de serviços —, se haverá sócios ou funcionários e o endereço pretendido no Centro. A DSM orienta as etapas da abertura em Curitiba e quais informações serão necessárias. A abertura de empresas na DSM tem preço excelente, com ótimo custo-benefício."
+    },
+    {
+      "q": "Posso trocar de escritório contábil sem parar minha empresa no Centro?",
+      "a": "Sim. A transição é organizada combinando quem cuida do fechamento em andamento, quais documentos e registros serão transferidos e a partir de quando a DSM assume as rotinas mensais, para a empresa não parar."
+    },
+    {
+      "q": "Quais serviços a DSM oferece para empresas do Centro?",
+      "a": "Abertura de empresas, contabilidade mensal, consultoria fiscal, departamento pessoal e folha de pagamento, além de orientação para regularização fiscal. O escopo exato é definido conforme a atividade e a situação de cada empresa."
+    },
+    {
+      "q": "Minha empresa no Centro emite muitas notas. A DSM organiza isso?",
+      "a": "Sim. A contabilidade mensal e a consultoria fiscal organizam a apuração a partir das notas emitidas e recebidas, com geração de todos os impostos da empresa. Conte o volume médio de notas e o regime atual para a DSM dimensionar a rotina."
+    },
+    {
+      "q": "Vocês cuidam da folha de pagamento da minha equipe?",
+      "a": "Sim. A DSM tem um setor de departamento pessoal que faz a folha de pagamento para todas as empresas atendidas. Informe quantas pessoas trabalham na empresa e quem registra as ocorrências do mês, como ponto e férias, para combinar o fluxo de informações e a conferência da folha."
+    },
+    {
+      "q": "A DSM atende quem é MEI no Centro?",
+      "a": "Sim. A DSM trabalha com MEI e faz o atendimento ao microempreendedor individual: formalização, guias mensais, declaração anual e orientação quando chega a hora de mudar para outra categoria de empresa."
+    },
+    {
+      "q": "Qual é o horário de atendimento e como falo com a DSM?",
+      "a": "De segunda a sexta, das 8h30 às 18h, pelo telefone e WhatsApp (41) 99143-0464 ou pelo e-mail davysantosmorais@hotmail.com."
+    },
+    {
+      "q": "Quanto custa contratar a DSM para uma empresa no Centro?",
+      "a": "Depende das atividades, do regime tributário, do volume de notas e de ter funcionários. Peça a proposta discriminando honorários, rotinas incluídas e eventuais taxas antes de decidir. Para abertura de empresa, a DSM trabalha com preço excelente e ótimo custo-benefício."
+    },
+    {
+      "q": "O contrato de contabilidade para uma empresa no Centro tem fidelidade?",
+      "a": "Não. O contrato de prestação de serviço entre a DSM Contabilidade e o cliente é assinado por tempo indeterminado e pode ser rescindido por ambas as partes a qualquer momento, sem fidelidade."
+    },
+    {
+      "q": "A DSM gera os impostos de empresas no Centro?",
+      "a": "Sim. Para as empresas atendidas no Centro e nos demais bairros de Curitiba, a DSM faz a geração e a apuração de todos os impostos dentro da rotina contábil e fiscal."
+    }
+  ],
+  "santa-felicidade": [
+    {
+      "q": "A DSM tem escritório no Santa Felicidade?",
+      "a": "Não. A sede da DSM fica no Bacacheri, na Rua Deputado Atílio de Almeida Barbosa, 76, em Curitiba. Empresas do Santa Felicidade são atendidas a partir dessa sede, à distância ou presencialmente com horário combinado. No Santa Felicidade, bairro conhecido pela gastronomia e pelos restaurantes, a DSM atende também bares, restaurantes e comércios da região."
+    },
+    {
+      "q": "Como uma empresa do Santa Felicidade contrata a DSM?",
+      "a": "O primeiro passo é chamar no WhatsApp (41) 99143-0464 resumindo a atividade, se já tem CNPJ e quais rotinas precisa organizar. A equipe responde com os próximos passos e combina o escopo do atendimento."
+    },
+    {
+      "q": "Quero abrir uma empresa no Santa Felicidade. Por onde começo?",
+      "a": "Descreva a atividade — por exemplo, restaurante, bar, loja ou prestadora de serviços —, se haverá sócios ou funcionários e o endereço pretendido no Santa Felicidade. A DSM orienta as etapas da abertura em Curitiba e quais informações serão necessárias. A abertura de empresas na DSM tem preço excelente, com ótimo custo-benefício."
+    },
+    {
+      "q": "Posso trocar de escritório contábil sem parar minha empresa no Santa Felicidade?",
+      "a": "Sim. A transição é organizada combinando quem cuida do fechamento em andamento, quais documentos e registros serão transferidos e a partir de quando a DSM assume as rotinas mensais, para a empresa não parar."
+    },
+    {
+      "q": "Quais serviços a DSM oferece para empresas do Santa Felicidade?",
+      "a": "Abertura de empresas, contabilidade mensal, consultoria fiscal, departamento pessoal e folha de pagamento, além de orientação para regularização fiscal. O escopo exato é definido conforme a atividade e a situação de cada empresa."
+    },
+    {
+      "q": "Tenho restaurante no Santa Felicidade. A DSM cuida da folha e dos impostos?",
+      "a": "Sim. Restaurantes costumam ter equipe maior e rotinas próprias de folha, gorjetas e horários; o setor de departamento pessoal da DSM faz a folha de pagamento e a área fiscal gera e apura todos os impostos da empresa atendida."
+    },
+    {
+      "q": "Vocês cuidam da folha de pagamento da minha equipe?",
+      "a": "Sim. A DSM tem um setor de departamento pessoal que faz a folha de pagamento para todas as empresas atendidas. Informe quantas pessoas trabalham na empresa e quem registra as ocorrências do mês, como ponto e férias, para combinar o fluxo de informações e a conferência da folha."
+    },
+    {
+      "q": "A DSM atende quem é MEI no Santa Felicidade?",
+      "a": "Sim. A DSM trabalha com MEI e faz o atendimento ao microempreendedor individual: formalização, guias mensais, declaração anual e orientação quando chega a hora de mudar para outra categoria de empresa."
+    },
+    {
+      "q": "Qual é o horário de atendimento e como falo com a DSM?",
+      "a": "De segunda a sexta, das 8h30 às 18h, pelo telefone e WhatsApp (41) 99143-0464 ou pelo e-mail davysantosmorais@hotmail.com."
+    },
+    {
+      "q": "Quanto custa contratar a DSM para uma empresa no Santa Felicidade?",
+      "a": "Depende das atividades, do regime tributário, do volume de notas e de ter funcionários. Peça a proposta discriminando honorários, rotinas incluídas e eventuais taxas antes de decidir. Para abertura de empresa, a DSM trabalha com preço excelente e ótimo custo-benefício."
+    },
+    {
+      "q": "O contrato de contabilidade para uma empresa no Santa Felicidade tem fidelidade?",
+      "a": "Não. O contrato de prestação de serviço entre a DSM Contabilidade e o cliente é assinado por tempo indeterminado e pode ser rescindido por ambas as partes a qualquer momento, sem fidelidade."
+    },
+    {
+      "q": "A DSM gera os impostos de empresas no Santa Felicidade?",
+      "a": "Sim. Para as empresas atendidas no Santa Felicidade e nos demais bairros de Curitiba, a DSM faz a geração e a apuração de todos os impostos dentro da rotina contábil e fiscal."
+    }
+  ],
+  "portao": [
+    {
+      "q": "A DSM tem escritório no Portão?",
+      "a": "Não. A sede da DSM fica no Bacacheri, na Rua Deputado Atílio de Almeida Barbosa, 76, em Curitiba. Empresas do Portão são atendidas a partir dessa sede, à distância ou presencialmente com horário combinado. No Portão, bairro de comércio forte e empresas de vários portes, o atendimento é feito a partir da sede no Bacacheri, com contato à distância."
+    },
+    {
+      "q": "Como uma empresa do Portão contrata a DSM?",
+      "a": "O primeiro passo é chamar no WhatsApp (41) 99143-0464 resumindo a atividade, se já tem CNPJ e quais rotinas precisa organizar. A equipe responde com os próximos passos e combina o escopo do atendimento."
+    },
+    {
+      "q": "Quero abrir uma empresa no Portão. Por onde começo?",
+      "a": "Descreva a atividade — por exemplo, loja, distribuidora, oficina ou prestadora de serviços —, se haverá sócios ou funcionários e o endereço pretendido no Portão. A DSM orienta as etapas da abertura em Curitiba e quais informações serão necessárias. A abertura de empresas na DSM tem preço excelente, com ótimo custo-benefício."
+    },
+    {
+      "q": "Posso trocar de escritório contábil sem parar minha empresa no Portão?",
+      "a": "Sim. A transição é organizada combinando quem cuida do fechamento em andamento, quais documentos e registros serão transferidos e a partir de quando a DSM assume as rotinas mensais, para a empresa não parar."
+    },
+    {
+      "q": "Quais serviços a DSM oferece para empresas do Portão?",
+      "a": "Abertura de empresas, contabilidade mensal, consultoria fiscal, departamento pessoal e folha de pagamento, além de orientação para regularização fiscal. O escopo exato é definido conforme a atividade e a situação de cada empresa."
+    },
+    {
+      "q": "Minha empresa no Portão tem funcionários em turnos. Como fica a folha?",
+      "a": "O setor de departamento pessoal da DSM faz a folha de pagamento para todas as empresas atendidas. Combinamos como as ocorrências de cada turno — ponto, horas extras, férias — chegam ao escritório para a folha sair conferida."
+    },
+    {
+      "q": "Vocês cuidam da folha de pagamento da minha equipe?",
+      "a": "Sim. A DSM tem um setor de departamento pessoal que faz a folha de pagamento para todas as empresas atendidas. Informe quantas pessoas trabalham na empresa e quem registra as ocorrências do mês, como ponto e férias, para combinar o fluxo de informações e a conferência da folha."
+    },
+    {
+      "q": "A DSM atende quem é MEI no Portão?",
+      "a": "Sim. A DSM trabalha com MEI e faz o atendimento ao microempreendedor individual: formalização, guias mensais, declaração anual e orientação quando chega a hora de mudar para outra categoria de empresa."
+    },
+    {
+      "q": "Qual é o horário de atendimento e como falo com a DSM?",
+      "a": "De segunda a sexta, das 8h30 às 18h, pelo telefone e WhatsApp (41) 99143-0464 ou pelo e-mail davysantosmorais@hotmail.com."
+    },
+    {
+      "q": "Quanto custa contratar a DSM para uma empresa no Portão?",
+      "a": "Depende das atividades, do regime tributário, do volume de notas e de ter funcionários. Peça a proposta discriminando honorários, rotinas incluídas e eventuais taxas antes de decidir. Para abertura de empresa, a DSM trabalha com preço excelente e ótimo custo-benefício."
+    },
+    {
+      "q": "O contrato de contabilidade para uma empresa no Portão tem fidelidade?",
+      "a": "Não. O contrato de prestação de serviço entre a DSM Contabilidade e o cliente é assinado por tempo indeterminado e pode ser rescindido por ambas as partes a qualquer momento, sem fidelidade."
+    },
+    {
+      "q": "A DSM gera os impostos de empresas no Portão?",
+      "a": "Sim. Para as empresas atendidas no Portão e nos demais bairros de Curitiba, a DSM faz a geração e a apuração de todos os impostos dentro da rotina contábil e fiscal."
+    }
+  ],
+  "pinheirinho": [
+    {
+      "q": "A DSM tem escritório no Pinheirinho?",
+      "a": "Não. A sede da DSM fica no Bacacheri, na Rua Deputado Atílio de Almeida Barbosa, 76, em Curitiba. Empresas do Pinheirinho são atendidas a partir dessa sede, à distância ou presencialmente com horário combinado. No Pinheirinho, região de comércio e serviços bem movimentada da zona sul, empresas são atendidas a partir da sede no Bacacheri, à distância ou com horário combinado."
+    },
+    {
+      "q": "Como uma empresa do Pinheirinho contrata a DSM?",
+      "a": "O primeiro passo é chamar no WhatsApp (41) 99143-0464 resumindo a atividade, se já tem CNPJ e quais rotinas precisa organizar. A equipe responde com os próximos passos e combina o escopo do atendimento."
+    },
+    {
+      "q": "Quero abrir uma empresa no Pinheirinho. Por onde começo?",
+      "a": "Descreva a atividade — por exemplo, loja, transportadora, oficina ou prestadora de serviços —, se haverá sócios ou funcionários e o endereço pretendido no Pinheirinho. A DSM orienta as etapas da abertura em Curitiba e quais informações serão necessárias. A abertura de empresas na DSM tem preço excelente, com ótimo custo-benefício."
+    },
+    {
+      "q": "Posso trocar de escritório contábil sem parar minha empresa no Pinheirinho?",
+      "a": "Sim. A transição é organizada combinando quem cuida do fechamento em andamento, quais documentos e registros serão transferidos e a partir de quando a DSM assume as rotinas mensais, para a empresa não parar."
+    },
+    {
+      "q": "Quais serviços a DSM oferece para empresas do Pinheirinho?",
+      "a": "Abertura de empresas, contabilidade mensal, consultoria fiscal, departamento pessoal e folha de pagamento, além de orientação para regularização fiscal. O escopo exato é definido conforme a atividade e a situação de cada empresa."
+    },
+    {
+      "q": "Sou MEI no Pinheirinho e quero contratar um funcionário. A DSM orienta?",
+      "a": "Sim. A DSM atende MEI e orienta os limites e obrigações ao contratar, inclusive quando vale mudar de categoria. O departamento pessoal cuida da folha de pagamento a partir da contratação."
+    },
+    {
+      "q": "Vocês cuidam da folha de pagamento da minha equipe?",
+      "a": "Sim. A DSM tem um setor de departamento pessoal que faz a folha de pagamento para todas as empresas atendidas. Informe quantas pessoas trabalham na empresa e quem registra as ocorrências do mês, como ponto e férias, para combinar o fluxo de informações e a conferência da folha."
+    },
+    {
+      "q": "A DSM atende quem é MEI no Pinheirinho?",
+      "a": "Sim. A DSM trabalha com MEI e faz o atendimento ao microempreendedor individual: formalização, guias mensais, declaração anual e orientação quando chega a hora de mudar para outra categoria de empresa."
+    },
+    {
+      "q": "Qual é o horário de atendimento e como falo com a DSM?",
+      "a": "De segunda a sexta, das 8h30 às 18h, pelo telefone e WhatsApp (41) 99143-0464 ou pelo e-mail davysantosmorais@hotmail.com."
+    },
+    {
+      "q": "Quanto custa contratar a DSM para uma empresa no Pinheirinho?",
+      "a": "Depende das atividades, do regime tributário, do volume de notas e de ter funcionários. Peça a proposta discriminando honorários, rotinas incluídas e eventuais taxas antes de decidir. Para abertura de empresa, a DSM trabalha com preço excelente e ótimo custo-benefício."
+    },
+    {
+      "q": "O contrato de contabilidade para uma empresa no Pinheirinho tem fidelidade?",
+      "a": "Não. O contrato de prestação de serviço entre a DSM Contabilidade e o cliente é assinado por tempo indeterminado e pode ser rescindido por ambas as partes a qualquer momento, sem fidelidade."
+    },
+    {
+      "q": "A DSM gera os impostos de empresas no Pinheirinho?",
+      "a": "Sim. Para as empresas atendidas no Pinheirinho e nos demais bairros de Curitiba, a DSM faz a geração e a apuração de todos os impostos dentro da rotina contábil e fiscal."
+    }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "name": "DSM Contabilidade",
+  "short_name": "DSM Contabilidade",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#0d1e3d",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}

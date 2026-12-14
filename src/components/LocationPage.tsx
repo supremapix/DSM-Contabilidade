@@ -123,6 +123,12 @@ export default function LocationPage() {
   const aguaVerdeDescription = 'Contabilidade mensal, consultoria fiscal e folha para empresas no Água Verde, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.';
   const batelDescription = 'Contabilidade mensal, consultoria fiscal e folha para empresas no Batel, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.';
   const reviewedLocalDescription = ({ 'curitiba/bairro-centro': 'Contabilidade mensal, consultoria fiscal e folha para empresas no Centro de Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.', 'curitiba/bairro-santa-felicidade': 'Contabilidade, folha de pagamento e impostos para restaurantes e empresas no Santa Felicidade, em Curitiba. A sede da DSM fica no Bacacheri.', 'curitiba/bairro-portao': 'Contabilidade mensal, departamento pessoal e folha para empresas no Portão, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.', 'curitiba/bairro-pinheirinho': 'Contabilidade, atendimento para MEI e folha de pagamento para empresas no Pinheirinho, em Curitiba. A sede da DSM fica no Bacacheri.' } as Record<string, string | undefined>)[fullSlug];
+  const cartoonIllustration = ({
+    'curitiba/bairro-centro': { src: '/images/cartoon/contabilidade-centro-cartoon.svg', alt: 'Ilustração em cartoon de contador da DSM conversando com lojista sobre contabilidade para empresas no Centro de Curitiba', caption: 'Contabilidade para empresas no Centro, com atendimento a partir da sede da DSM no Bacacheri.' },
+    'curitiba/bairro-santa-felicidade': { src: '/images/cartoon/contabilidade-santa-felicidade-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM conversando com dono de restaurante sobre folha de pagamento no Santa Felicidade, Curitiba', caption: 'Folha de pagamento e impostos para restaurantes e empresas no Santa Felicidade.' },
+    'curitiba/bairro-portao': { src: '/images/cartoon/contabilidade-portao-cartoon.svg', alt: 'Ilustração em cartoon de contador da DSM organizando departamento pessoal com empresária de comércio no Portão, Curitiba', caption: 'Departamento pessoal e folha de pagamento para empresas no Portão.' },
+    'curitiba/bairro-pinheirinho': { src: '/images/cartoon/contabilidade-pinheirinho-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM ajudando microempreendedora MEI a abrir empresa no Pinheirinho, Curitiba', caption: 'Abertura de empresa e atendimento para MEI no Pinheirinho.' },
+  } as Record<string, { src: string; alt: string; caption: string } | undefined>)[fullSlug];
   const reviewedDescription = isBoaVista ? boaVistaDescription : isAguaVerde ? aguaVerdeDescription : isBatel ? batelDescription : reviewedLocalDescription;
   const getPageTitle = () => {
     if (isBoaVista) return 'Contabilidade no Boa Vista, Curitiba | DSM Contabilidade';
@@ -243,6 +249,13 @@ export default function LocationPage() {
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-display">
               {isReviewedLocal && !isBacacheri ? `Contabilidade para empresas no ${location.name}, em Curitiba` : <>Por que a DSM Contabilidade é a escolha correta para {location.name}?</>}
             </h2>
+
+            {cartoonIllustration && (
+              <figure className="bg-white rounded-2xl overflow-hidden border border-slate-200 p-3 sm:p-4 shadow-md">
+                <img src={cartoonIllustration.src} alt={cartoonIllustration.alt} width={1000} height={704} loading="lazy" decoding="async" className="w-full h-auto object-contain rounded-xl" />
+                <figcaption className="text-sm text-slate-600 text-center mt-2.5">{cartoonIllustration.caption}</figcaption>
+              </figure>
+            )}
 
             {isBacacheri && <section aria-labelledby="primeira-conversa-bacacheri" className="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6">
               <h3 id="primeira-conversa-bacacheri" className="text-lg font-bold text-slate-900">O que preparar para conversar com um contador no Bacacheri</h3>

@@ -153,6 +153,7 @@ async function runPrerender() {
       keywords: `contabilidade ${b.toLowerCase()}, escritorio contabilidade ${b.toLowerCase()}, abrir empresa ${b.toLowerCase()}, contador ${b.toLowerCase()}`,
       bodyTitle: reviewed ? `Contabilidade no ${b}, Curitiba` : `Atendimento Contábil Consultivo Exclusivo no Bairro ${b}`,
       faq: faqData[slugify(b)],
+      cartoon: ({ 'Centro': { src: '/images/cartoon/contabilidade-centro-cartoon.svg', alt: 'Ilustração em cartoon de contador da DSM conversando com lojista sobre contabilidade para empresas no Centro de Curitiba', caption: 'Contabilidade para empresas no Centro, com atendimento a partir da sede da DSM no Bacacheri.' }, 'Santa Felicidade': { src: '/images/cartoon/contabilidade-santa-felicidade-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM conversando com dono de restaurante sobre folha de pagamento no Santa Felicidade, Curitiba', caption: 'Folha de pagamento e impostos para restaurantes e empresas no Santa Felicidade.' }, 'Portão': { src: '/images/cartoon/contabilidade-portao-cartoon.svg', alt: 'Ilustração em cartoon de contador da DSM organizando departamento pessoal com empresária de comércio no Portão, Curitiba', caption: 'Departamento pessoal e folha de pagamento para empresas no Portão.' }, 'Pinheirinho': { src: '/images/cartoon/contabilidade-pinheirinho-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM ajudando microempreendedora MEI a abrir empresa no Pinheirinho, Curitiba', caption: 'Abertura de empresa e atendimento para MEI no Pinheirinho.' } })[b],
       priority: '0.7'
     });
   });
@@ -404,6 +405,7 @@ async function runPrerender() {
         <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
           <h1 style="color: #0d1e3d; font-size: 32px; margin-top: 0; margin-bottom: 15px;">${route.bodyTitle}</h1>
           <p style="font-size: 16px; color: #334155; margin-bottom: 25px;">${route.description}</p>
+          ${route.cartoon ? '<figure style="margin:0 0 25px"><img style="width:100%;height:auto;border-radius:12px" src="' + route.cartoon.src + '" alt="' + route.cartoon.alt + '" width="1000" height="704" loading="lazy" decoding="async"><figcaption style="font-size:14px;color:#475569;text-align:center;margin-top:10px">' + route.cartoon.caption + '</figcaption></figure>' : ''}
           <a href="https://api.whatsapp.com/send?phone=5541991430464" style="background-color: #16a34a; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">Falar com o Contador no WhatsApp: (41) 99143-0464</a>
         </div>
         

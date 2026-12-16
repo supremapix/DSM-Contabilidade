@@ -153,7 +153,7 @@ export default function Footer() {
               <Link to="/contabilidade-em/estados/parana" className="text-slate-200 hover:text-blue-400 transition-colors font-semibold flex items-center gap-1"><Award size={12} className="text-blue-400 shrink-0" /> Paraná (PR)</Link>
             </div>
             <p className="text-[11px] text-slate-400 mt-4 leading-tight w-full">
-              DSM Contabilidade atende em todos os 75 bairros e vilas de Curitiba e região metropolitana com assessoria profissional online.
+              <Link to="/contabilidade-em/regiao-metropolitana" className="text-blue-200 underline underline-offset-4">Guia dos bairros, municípios e linhas de ônibus da Grande Curitiba</Link>
             </p>
           </div>
 

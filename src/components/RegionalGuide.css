@@ -1,0 +1,24 @@
+.rmc-guide {
+  max-width: 76rem; margin: 0 auto; padding: clamp(1rem,4vw,3rem);
+  color: #152c4e; overflow-wrap: anywhere;
+}
+.rmc-guide section { margin-block: 1.5rem; padding: clamp(1rem, 3vw, 2rem); background: white; border: 1px solid #d0deec; border-radius: 1rem; }
+.rmc-guide h1 { font-size: clamp(1.9rem, 5vw, 3.6rem); font-weight: 800; max-width: 24ch; line-height: 1.12; }
+.rmc-guide h2 { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 800; line-height: 1.22; }
+.rmc-guide h3 { font-size: 1.12rem; font-weight: 750; margin-block: 1rem .5rem; }
+.rmc-guide p { line-height: 1.65; margin-block: .65rem; max-width: 75ch; }
+.rmc-guide ul { padding-inline-start: 1.3rem; list-style: disc; }
+.rmc-guide li { line-height: 1.5; padding-block: .25rem; break-inside: avoid; }
+.rmc-guide a { color: #124c96; text-decoration: underline; text-underline-offset: .17em; }
+.rmc-guide :where(a,summary):focus-visible { outline: 3px solid #b94b00; outline-offset: 3px; }
+.rmc-guide [id] { scroll-margin-top: 13rem; }
+.rmc-guide .rmc-intro { padding: clamp(1.2rem, 4vw, 3rem); border-radius: 1rem; color: #fff; background: #10264a; position: static; height: auto; }
+.rmc-guide .rmc-eyebrow { color: #b9d9ff; font-weight: 750; }
+.rmc-guide .rmc-cta { display: inline-flex; align-items: center; min-height: 44px; background: #0d4c9e; color: #fff; border-radius: .65rem; padding: .65rem 1rem; font-weight: 750; }
+.rmc-guide .rmc-intro .rmc-cta { background: #e3efff; color: #10264a; }
+.rmc-guide .rmc-jump { display: flex; flex-wrap: wrap; gap: .25rem .7rem; margin-block: .7rem; }
+.rmc-guide .rmc-jump a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: .3rem; }
+.rmc-guide details { background: #f4f8fd; margin-block: .5rem; border: 1px solid #d0deec; border-radius: .65rem; }
+.rmc-guide summary { min-height: 44px; padding: .7rem 1rem; font-weight: 750; cursor: pointer; }
+.rmc-guide details > div { padding: 0 1rem .7rem; }
+.rmc-guide .rmc-neighborhoods { columns: 15rem auto; column-gap: 1.8rem; }

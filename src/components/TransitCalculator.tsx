@@ -253,6 +253,7 @@ export default function TransitCalculator() {
                 <option value={1.45}>Acrescentar 45% de tempo</option>
               </select>
               <p className="mt-3 text-slate-700">Simulação ilustrativa, sem consulta ao trânsito ou às linhas de ônibus. A margem é escolhida por você, não uma medição das condições atuais.</p>
+              <p className="mt-3"><a className="text-blue-800 font-semibold underline underline-offset-4" href="/contabilidade-em/regiao-metropolitana#onibus">Linhas de ônibus e itinerários oficiais para a região do Bacacheri</a></p>
             </div>
 
           </div>

@@ -8,6 +8,8 @@ import path from 'path';
 const history = JSON.parse(fs.readFileSync(new URL('./src/data/accountingHistory.json', import.meta.url), 'utf8'));
 const trocar = JSON.parse(fs.readFileSync(new URL('./src/data/trocarDeContador.json', import.meta.url), 'utf8'));
 const faqData = JSON.parse(fs.readFileSync(new URL('./src/data/faqs.json', import.meta.url), 'utf8'));
+const regionalGuide = JSON.parse(fs.readFileSync(new URL('./src/data/guia-rmc.json', import.meta.url), 'utf8'));
+const regionalBody = fs.readFileSync(new URL('./src/data/guia-rmc.html', import.meta.url), 'utf8');
 const blogPosts = [trocar, history];
 
 // Helper to normalized slugify text matching src/data/locations.ts
@@ -107,6 +109,15 @@ async function runPrerender() {
     description: 'Simule uma estimativa de deslocamento até a DSM Contabilidade no Bacacheri. Valores ilustrativos, sem trânsito ao vivo; confirme o trajeto em um aplicativo de mapas.',
     keywords: 'calculadora deslocamento curitiba, distancia pinhais curitiba, transito RMC, logistica bacacheri',
     bodyTitle: 'Como chegar à DSM no Bacacheri',
+    priority: '0.8'
+  });
+
+  routes.push({
+    path: regionalGuide.path.slice(1),
+    title: regionalGuide.title,
+    description: regionalGuide.description,
+    keywords: 'contabilidade grande curitiba, bairros curitiba, contabilidade região metropolitana, ônibus bacacheri',
+    bodyTitle: 'Contabilidade em Curitiba e região metropolitana',
     priority: '0.8'
   });
 
@@ -298,7 +309,8 @@ async function runPrerender() {
   ${extraHead}${faqHead}
 `;
 
-    const internalDetails = route.path === 'contabilidade-em/curitiba/bairro-boa-vista' ? `
+    const internalDetails = route.path === 'calculadora-deslocamento' ? `
+      <section><h2>Ônibus e itinerários oficiais</h2><p>Para consultar as linhas de ônibus e planejar a visita ao Bacacheri, use o <a href="/contabilidade-em/regiao-metropolitana#onibus">guia de transporte</a>.</p></section>` : route.path === 'contabilidade-em/curitiba/bairro-boa-vista' ? `
       <section aria-labelledby="troca-de-contador-boa-vista">
         <h2 id="troca-de-contador-boa-vista">Antes de trocar de contador no Boa Vista</h2>
         <p>Compare o que está incluído na proposta, não só a mensalidade.</p>
@@ -364,7 +376,8 @@ async function runPrerender() {
       '" height="' + route.post.height + '" fetchpriority="high" decoding="async"><figcaption>' + route.post.caption + '</figcaption></figure>' +
       route.post.body + '<p><a href="/blog">Voltar ao blog</a></p></article>' :
       '<h1>Blog da DSM Contabilidade</h1>' + blogPosts.map(p => '<article><h2><a href="/' + p.slug + '">' + p.title + '</a></h2><p>' + p.deck + '</p></article>').join('');
-    const staticBodyText = route.post || route.path === 'blog' ?
+    const staticBodyText = '/' + route.path === regionalGuide.path ?
+      '<main id="root-static"><article class="rmc-guide">' + regionalBody + '</article></main>' : route.post || route.path === 'blog' ?
       '<main id="root-static" style="margin:0 auto;max-width:900px;padding:clamp(1rem,5vw,3rem);font:1rem/1.7 system-ui;color:#0d1e3d">' + editorialBody + '</main>' : route.path === '' ? `
     <main id="root-static" style="color:#12234a;background:#f7faff;padding:clamp(1.25rem,5vw,5rem);font-family:system-ui,sans-serif;line-height:1.6">
       <p>Bacacheri · Curitiba</p>
@@ -383,7 +396,7 @@ async function runPrerender() {
       <section>
         <h2>Escritório de contabilidade no Bacacheri</h2>
         <p>Rua Deputado Atílio de Almeida Barbosa, 76, Bacacheri, Curitiba – PR.</p>
-        <p>Consulte o atendimento em <a href="/contabilidade-em/curitiba/bairro-bacacheri">Bacacheri</a>, <a href="/contabilidade-em/curitiba/bairro-agua-verde">Água Verde</a>, <a href="/contabilidade-em/curitiba/bairro-batel">Batel</a> ou confira o <a href="/mapa-do-site">mapa do site</a>.</p>
+        <p>Consulte o atendimento em <a href="/contabilidade-em/curitiba/bairro-bacacheri">Bacacheri</a>, <a href="/contabilidade-em/curitiba/bairro-agua-verde">Água Verde</a>, <a href="/contabilidade-em/curitiba/bairro-batel">Batel</a> ou confira o <a href="/contabilidade-em/regiao-metropolitana">guia de cidades, bairros e ônibus</a>.</p>
       </section>
       <section aria-labelledby="dsm-blog-heading">
         <h2 id="dsm-blog-heading">Blog da DSM Contabilidade</h2>

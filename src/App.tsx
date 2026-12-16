@@ -9,6 +9,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Phone, ArrowUp, MessageSquare, Heart, Check, Sparkles } from 'lucide-react';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import RegionalGuide from './components/RegionalGuide';
 import Home from './components/Home';
 import CompanyOpeningPage from './components/CompanyOpeningPage';
 import TransitCalculator from './components/TransitCalculator';
@@ -120,6 +121,7 @@ export default function App() {
               <Route path={'/' + trocarDeContador.slug} element={<AccountingEditorial post={trocarDeContador} />} />
 
               {/* Dynamic location routes supporting local SEO indexing - catch-all to route with maximum flexibility */}
+              <Route path="/contabilidade-em/regiao-metropolitana" element={<RegionalGuide />} />
               <Route path="/contabilidade-em/*" element={<LocationPage />} />
             </Routes>
           </main>

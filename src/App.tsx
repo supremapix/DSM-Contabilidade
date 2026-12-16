@@ -10,6 +10,7 @@ import { Phone, ArrowUp, MessageSquare, Heart, Check, Sparkles } from 'lucide-re
 import Header from './components/Header';
 import Footer from './components/Footer';
 import RegionalGuide from './components/RegionalGuide';
+import CondoGuide, { condoRoutes } from './components/CondoGuide';
 import Home from './components/Home';
 import CompanyOpeningPage from './components/CompanyOpeningPage';
 import TransitCalculator from './components/TransitCalculator';
@@ -121,6 +122,10 @@ export default function App() {
               <Route path={'/' + trocarDeContador.slug} element={<AccountingEditorial post={trocarDeContador} />} />
 
               {/* Dynamic location routes supporting local SEO indexing - catch-all to route with maximum flexibility */}
+              <Route path={condoRoutes[0].path} element={<CondoGuide guide={condoRoutes[0]} />} />
+              <Route path={condoRoutes[1].path} element={<CondoGuide guide={condoRoutes[1]} />} />
+              <Route path={condoRoutes[2].path} element={<CondoGuide guide={condoRoutes[2]} />} />
+              <Route path={condoRoutes[3].path} element={<CondoGuide guide={condoRoutes[3]} />} />
               <Route path="/contabilidade-em/regiao-metropolitana" element={<RegionalGuide />} />
               <Route path="/contabilidade-em/*" element={<LocationPage />} />
             </Routes>

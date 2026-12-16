@@ -1,0 +1,9 @@
+.condo-guide .condo-related { margin-block: 1.4rem; }
+.condo-guide .condo-related ul {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(15rem,100%),1fr)); gap: .85rem;
+  margin-top: .85rem; padding: 0; list-style: none;
+}
+.condo-guide .condo-related li { padding: 1rem; border: 1px solid #c9dced; background: #eaf4ff; border-radius: .85rem; }
+.condo-guide .condo-related a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 760; }
+.condo-guide .condo-related p { margin-block: .2rem 0; }
+.condo-guide ol { list-style: decimal; padding-inline-start: 1.3rem; }

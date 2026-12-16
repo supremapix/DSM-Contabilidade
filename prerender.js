@@ -8,6 +8,7 @@ import path from 'path';
 const history = JSON.parse(fs.readFileSync(new URL('./src/data/accountingHistory.json', import.meta.url), 'utf8'));
 const trocar = JSON.parse(fs.readFileSync(new URL('./src/data/trocarDeContador.json', import.meta.url), 'utf8'));
 const faqData = JSON.parse(fs.readFileSync(new URL('./src/data/faqs.json', import.meta.url), 'utf8'));
+const condoGuides = JSON.parse(fs.readFileSync(new URL('./src/data/condominios.json', import.meta.url), 'utf8'));
 const regionalGuide = JSON.parse(fs.readFileSync(new URL('./src/data/guia-rmc.json', import.meta.url), 'utf8'));
 const regionalBody = fs.readFileSync(new URL('./src/data/guia-rmc.html', import.meta.url), 'utf8');
 const blogPosts = [trocar, history];
@@ -83,6 +84,13 @@ async function runPrerender() {
   // Master URL collections
   const routes = [];
 
+  routes.push(...condoGuides.map(guide => ({
+    ...guide,
+    path: guide.path.slice(1),
+    bodyTitle: guide.heading,
+    condo: true,
+    priority: guide.path === '/contabilidade-para-condominios' ? '0.8' : '0.7'
+  })));
   // 1. Add static views
   routes.push({
     path: '',
@@ -376,7 +384,8 @@ async function runPrerender() {
       '" height="' + route.post.height + '" fetchpriority="high" decoding="async"><figcaption>' + route.post.caption + '</figcaption></figure>' +
       route.post.body + '<p><a href="/blog">Voltar ao blog</a></p></article>' :
       '<h1>Blog da DSM Contabilidade</h1>' + blogPosts.map(p => '<article><h2><a href="/' + p.slug + '">' + p.title + '</a></h2><p>' + p.deck + '</p></article>').join('');
-    const staticBodyText = '/' + route.path === regionalGuide.path ?
+    const staticBodyText = route.condo ?
+      '<main id="root-static"><article class="rmc-guide condo-guide">' + route.body + '</article></main>' : '/' + route.path === regionalGuide.path ?
       '<main id="root-static"><article class="rmc-guide">' + regionalBody + '</article></main>' : route.post || route.path === 'blog' ?
       '<main id="root-static" style="margin:0 auto;max-width:900px;padding:clamp(1rem,5vw,3rem);font:1rem/1.7 system-ui;color:#0d1e3d">' + editorialBody + '</main>' : route.path === '' ? `
     <main id="root-static" style="color:#12234a;background:#f7faff;padding:clamp(1.25rem,5vw,5rem);font-family:system-ui,sans-serif;line-height:1.6">
@@ -395,6 +404,7 @@ async function runPrerender() {
       </section>
       <section>
         <h2>Escritório de contabilidade no Bacacheri</h2>
+        <p><a href="/contabilidade-para-condominios">Contabilidade para condomínios em Curitiba e região</a>: guias de prestação de contas, folha e troca de contador.</p>
         <p>Rua Deputado Atílio de Almeida Barbosa, 76, Bacacheri, Curitiba – PR.</p>
         <p>Consulte o atendimento em <a href="/contabilidade-em/curitiba/bairro-bacacheri">Bacacheri</a>, <a href="/contabilidade-em/curitiba/bairro-agua-verde">Água Verde</a>, <a href="/contabilidade-em/curitiba/bairro-batel">Batel</a> ou confira o <a href="/contabilidade-em/regiao-metropolitana">guia de cidades, bairros e ônibus</a>.</p>
       </section>

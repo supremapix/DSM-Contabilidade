@@ -80,6 +80,7 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <p className="mt-6"><Link to="/contabilidade-para-condominios" className="dsm-btn dsm-btn-outline">Contabilidade para condomínios <ArrowRight aria-hidden="true" size={19} /></Link></p>
       </section>
       <section className="dsm-note" aria-labelledby="dsm-primeiro-heading">
         <div className="dsm-wrap dsm-note-grid">

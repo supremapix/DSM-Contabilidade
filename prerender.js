@@ -344,7 +344,7 @@ async function runPrerender() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
   <link rel="preconnect" href="https://api.whatsapp.com" />
   <script type="application/ld+json">${JSON.stringify(schemaIdentity)}</script>
-  <script type="application/ld+json">${JSON.stringify(schemaPageDetails)}</script>
+  ${route.local ? '' : '<script type="application/ld+json">' + JSON.stringify(schemaPageDetails) + '</script>'}
   ${extraHead}${faqHead}${localHead}
 `;
 

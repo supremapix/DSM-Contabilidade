@@ -9,6 +9,10 @@ import { MapPin, Phone, CheckCircle, Clock, ShieldCheck, ArrowLeft, Search, Buil
 import { getAllLocations, getLocationBySlug, DSM_COORDS } from '../data/locations';
 import EnhancedSEO from './EnhancedSEO';
 import faqData from '../data/faqs.json';
+import localFactsData from '../data/localFacts.json';
+import { buildLocalPage, initLocalFacts, localSchemas, SITE } from '../data/localContent.js';
+
+initLocalFacts(localFactsData);
 
 export default function LocationPage() {
   const { pathname } = useLocation();
@@ -117,8 +121,16 @@ export default function LocationPage() {
   const isAguaVerde = fullSlug === 'curitiba/bairro-agua-verde';
   const isBatel = fullSlug === 'curitiba/bairro-batel';
   const reviewedLocalFaqs = ({ 'curitiba/bairro-centro': faqData.centro, 'curitiba/bairro-santa-felicidade': faqData['santa-felicidade'], 'curitiba/bairro-portao': faqData.portao, 'curitiba/bairro-pinheirinho': faqData.pinheirinho, 'curitiba/bairro-boqueirao': faqData.boqueirao, 'curitiba/bairro-cajuru': faqData.cajuru, 'curitiba/bairro-sitio-cercado': faqData['sitio-cercado'], 'curitiba/bairro-cidade-industrial-cic': faqData['cidade-industrial-cic'], 'curitiba/bairro-capao-raso': faqData['capao-raso'], 'curitiba/bairro-hauer': faqData.hauer, 'curitiba/bairro-campo-comprido': faqData['campo-comprido'], 'curitiba/bairro-uberaba': faqData.uberaba } as Record<string, typeof faqData.batel | undefined>)[fullSlug];
-  const isReviewedLocal = isBacacheri || isBoaVista || isAguaVerde || isBatel || !!reviewedLocalFaqs;
-  const localFaqs = isBacacheri ? faqData.bacacheri : isBoaVista ? faqData['boa-vista'] : isAguaVerde ? faqData['agua-verde'] : isBatel ? faqData.batel : reviewedLocalFaqs;
+  // Páginas com texto revisado à mão (FAQ própria em faqs.json). As demais usam o conteúdo local de localContent.js.
+  const curated = isBacacheri || isBoaVista || isAguaVerde || isBatel || !!reviewedLocalFaqs;
+  const isReviewedLocal = true;
+  const local = buildLocalPage(location) as any;
+  const whereText = curated ? `no ${location.name}` : local?.kind === 'bairro' ? `no bairro ${location.name}` : local?.kind === 'estado' ? (local.h1 as string).replace(/^Contabilidade para empresas /, '') : `em ${location.name}`;
+  const curitibaSuffix = local && (local.kind === 'cidade' || local.kind === 'estado') ? '' : ', em Curitiba';
+  const curatedFaqs = isBacacheri ? faqData.bacacheri : isBoaVista ? faqData['boa-vista'] : isAguaVerde ? faqData['agua-verde'] : isBatel ? faqData.batel : reviewedLocalFaqs;
+  const localFaqs = curated ? curatedFaqs : local?.faq;
+  const canonicalUrl = local?.canonical ? SITE + local.canonical : SITE + '/contabilidade-em/' + location.slug;
+  const schemas = localSchemas(local, canonicalUrl);
   const boaVistaDescription = 'Contabilidade mensal e folha para empresas do Boa Vista, em Curitiba. Saiba o que comparar antes de trocar de escritório. A sede da DSM fica no Bacacheri.';
   const aguaVerdeDescription = 'Contabilidade mensal, consultoria fiscal e folha para empresas no Água Verde, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.';
   const batelDescription = 'Contabilidade mensal, consultoria fiscal e folha para empresas no Batel, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.';
@@ -144,6 +156,7 @@ export default function LocationPage() {
     if (isBatel) return 'Contabilidade no Batel, Curitiba | DSM Contabilidade';
     if (isBacacheri) return 'Contabilidade no Bacacheri, Curitiba | DSM Contabilidade';
     if (reviewedLocalFaqs) return `Contabilidade no ${location.name}, Curitiba | DSM Contabilidade`;
+    if (local?.title) return local.title;
     if (location.type === 'estado') {
       return `Contabilidade em ${location.name} | Abertura de Empresa Fácil — DSM`;
     }
@@ -156,6 +169,7 @@ export default function LocationPage() {
   const getSubHeading = () => {
     if (reviewedDescription) return reviewedDescription;
     if (isBacacheri) return 'Contabilidade para empresas no Bacacheri, com atendimento na sede da DSM em Curitiba. Converse sobre abertura, troca de contador ou organização das rotinas da sua empresa.';
+    if (local?.lead) return local.lead;
     if (location.type === 'estado') {
       return `Atendimento contábil completo e abertura simplificada de empresas para empresários em qualquer município de ${location.name}.`;
     }
@@ -166,7 +180,7 @@ export default function LocationPage() {
   };
 
   const formattedWhatsAppContact = `https://api.whatsapp.com/send?phone=5541991430464&text=${encodeURIComponent(
-    isReviewedLocal ? `Olá! Vi a página da DSM para o ${location.name} e gostaria de conversar sobre contabilidade da minha empresa.` : `Olá Davy Santos Morais! Vi a página de atendimento exclusivo para *${location.name}* e gostaria de solicitar uma consultoria para abertura ou migração de contabilidade da minha empresa.`
+    isReviewedLocal ? `Olá! Vi a página da DSM sobre contabilidade ${whereText} e gostaria de conversar sobre a minha empresa.` : `Olá Davy Santos Morais! Vi a página de atendimento exclusivo para *${location.name}* e gostaria de solicitar uma consultoria para abertura ou migração de contabilidade da minha empresa.`
   )}`;
 
   return (
@@ -175,8 +189,11 @@ export default function LocationPage() {
       {/* 1. Enhanced dynamic SEO tags injected dynamically */}
       <EnhancedSEO 
         title={getPageTitle()}
-        description={reviewedDescription ?? location.description}
-        keywords={location.keywords}
+        description={reviewedDescription ?? local?.description ?? location.description}
+        keywords={local?.keywords ?? location.keywords}
+        canonicalUrl={canonicalUrl}
+        schema={schemas[1]}
+        extraSchemas={schemas.slice(0, 1)}
         locationName={location.name}
         faq={localFaqs}
       />
@@ -195,34 +212,26 @@ export default function LocationPage() {
             <div className="lg:col-span-8 space-y-6">
               <div className="inline-flex items-center gap-2 bg-blue-100 border border-blue-200 text-blue-800 font-bold px-3 py-1 rounded-full text-xs">
                 <MapPin size={12} className="text-red-500 animate-pulse" />
-                <span>{isBacacheri ? 'SEDE DA DSM NO BACACHERI' : isReviewedLocal ? `ATENDIMENTO AO ${location.name.toUpperCase()} • SEDE NO BACACHERI` : `ATENDIMENTO EXCLUSIVO EM ${location.name.toUpperCase()}`}</span>
+                <span>{isBacacheri ? 'SEDE DA DSM NO BACACHERI' : isReviewedLocal ? `ATENDIMENTO ${whereText.toUpperCase()} • SEDE NO BACACHERI` : `ATENDIMENTO EXCLUSIVO EM ${location.name.toUpperCase()}`}</span>
               </div>
               
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 font-display tracking-tight leading-tight">
-                {isReviewedLocal ? <>Contabilidade no <span className="text-blue-700">{location.name}</span>, Curitiba</> : <>Escritório de Contabilidade Especializado em <span className="text-blue-700">{location.name}</span></>}
+                {curated ? <>Contabilidade no <span className="text-blue-700">{location.name}</span>, Curitiba</> : local?.h1 ?? <>Contabilidade em <span className="text-blue-700">{location.name}</span></>}
               </h1>
               
               <p className="text-lg sm:text-xl text-slate-650 max-w-3xl font-light leading-relaxed">
                 {getSubHeading()}{!isReviewedLocal && ' Aliamos tecnologia de ponta com um acompanhamento próximo para simplificar as rotinas de constituição, folha e impostos de sua marca.'}
               </p>
 
-              {/* Unique stats bar layout */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 text-xs sm:text-sm">
-                <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
-                  <span className="text-slate-500 block mb-0.5">{isReviewedLocal ? 'Primeira conversa:' : 'Contador Exclusivo:'}</span>
-                  <span className="text-slate-900 font-extrabold text-base block">{isReviewedLocal ? 'Rotinas da empresa' : 'Sim, Incluso!'}</span>
-                </div>
-                <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
-                  <span className="text-slate-500 block mb-0.5">{isReviewedLocal ? 'Para quem vai trocar:' : 'Tempo de Abertura:'}</span>
-                  <span className="text-green-700 font-extrabold text-base block">{isReviewedLocal ? 'Escopo e transição' : 'A partir de 24h'}</span>
-                </div>
-                <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs col-span-2 sm:col-span-1">
-                  <span className="text-slate-500 block mb-0.5">{isReviewedLocal && !isBacacheri ? 'Escritório da DSM:' : 'Proximidade Bacacheri:'}</span>
-                  <span className="text-blue-700 font-extrabold text-base block">
-                    {isReviewedLocal && !isBacacheri ? 'Sede no Bacacheri' : isBacacheri || location.distanceFromDSM === 0 ? 'Sede no bairro' : `~${location.distanceFromDSM} km de distância`}
-                  </span>
-                </div>
-              </div>
+              {/* Dados locais conferidos (Prefeitura de Curitiba / IBGE) */}
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 text-xs sm:text-sm">
+                {(local?.facts ?? [{ label: 'Escritório da DSM', value: 'Sede no Bacacheri' }]).slice(0, 4).map((f: { label: string; value: string }) => (
+                  <div key={f.label} className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+                    <dt className="text-slate-500 block mb-0.5">{f.label}</dt>
+                    <dd className="text-slate-900 font-extrabold text-sm sm:text-base block">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             {/* Side CTA Card */}
@@ -255,7 +264,7 @@ export default function LocationPage() {
           
           <div className="space-y-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-display">
-              {isReviewedLocal && !isBacacheri ? `Contabilidade para empresas no ${location.name}, em Curitiba` : <>Por que a DSM Contabilidade é a escolha correta para {location.name}?</>}
+              {isReviewedLocal && !isBacacheri ? `Contabilidade para empresas ${whereText}${curitibaSuffix}` : <>Por que a DSM Contabilidade é a escolha correta para {location.name}?</>}
             </h2>
 
             {cartoonIllustration && (
@@ -300,8 +309,8 @@ export default function LocationPage() {
             <div className="bg-white rounded-2xl overflow-hidden border border-slate-200 p-3 sm:p-4 shadow-md">
               <img 
                 src="https://img.dsmcontabilidade.digital/cartao-dsm.webp" 
-                alt={`Davy Santos Morais - Contador de Confiança no bairro ${location.name}`} 
-                title={`WhatsApp Contador Davy Santos Morais - Atendimento Completo em ${location.name}`}
+                alt={`Cartão de contato de Davy Santos Morais, contador da DSM Contabilidade, que atende empresas ${whereText}`} 
+                title={`Contador Davy Santos Morais: atendimento ${whereText}`}
                 className="w-full h-auto object-contain rounded-xl hover:scale-101 transition-transform duration-300"
                 referrerPolicy="no-referrer"
               />
@@ -311,7 +320,7 @@ export default function LocationPage() {
             </div>
             
             <p className="text-base text-slate-650 leading-relaxed pt-2">
-              {isReviewedLocal && !isBacacheri ? `A DSM atende empresas no ${location.name} a partir de sua sede no Bacacheri. Para atendimento presencial, combine com a equipe antes de ir.` : isBacacheri ? 'A DSM tem sede no Edifício Marsala. Na primeira conversa, informe em que fase está sua empresa e quais rotinas precisa organizar.' : <>O mercado contábil de <strong>{location.name}</strong> e Curitiba exige respostas imediatas e consultores fiscais que conheçam de perto as regras das prefeituras municipais, alvarás locais e obrigações federativas. Na DSM, abolimos as centrais de atendimento automatizado.</>}
+              {isReviewedLocal && !isBacacheri ? `A DSM atende empresas ${whereText} a partir de sua sede no Bacacheri. Para atendimento presencial, combine com a equipe antes de ir.` : isBacacheri ? 'A DSM tem sede no Edifício Marsala. Na primeira conversa, informe em que fase está sua empresa e quais rotinas precisa organizar.' : <>O mercado contábil de <strong>{location.name}</strong> e Curitiba exige respostas imediatas e consultores fiscais que conheçam de perto as regras das prefeituras municipais, alvarás locais e obrigações federativas. Na DSM, abolimos as centrais de atendimento automatizado.</>}
             </p>
 
             <ul className="space-y-4">
@@ -415,9 +424,39 @@ export default function LocationPage() {
         </div>
       </div>
 
+      {local && (
+        <div className="mx-auto max-w-4xl px-4 pb-12 sm:px-6 lg:px-8 space-y-10">
+          {(curated ? local.sections.slice(0, 1) : local.sections).map((sec: { h2: string; paragraphs?: string[]; list?: { name: string; href: string; text: string }[] }) => (
+            <section key={sec.h2} className="space-y-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-display">{sec.h2}</h2>
+              {sec.paragraphs?.slice(0, 1).map((t) => <p key={t} className="text-base leading-relaxed text-slate-700">{t}</p>)}
+              {sec.list && (
+                <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-slate-700">
+                  {sec.list.map((li) => <li key={li.name}><Link to={li.href} className="font-semibold text-blue-800 underline underline-offset-4">{li.name}</Link>: {li.text}.</li>)}
+                </ul>
+              )}
+              {sec.paragraphs?.slice(1).map((t) => <p key={t} className="text-base leading-relaxed text-slate-700">{t}</p>)}
+            </section>
+          ))}
+          {local.related?.length > 0 && (
+            <nav aria-labelledby="dsm-local-related" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+              <h2 id="dsm-local-related" className="text-xl font-bold text-slate-900">{local.relatedTitle}</h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {local.related.map((r: { name: string; href: string; note?: string }) => (
+                  <li key={r.href}><Link to={r.href} className="inline-flex min-h-11 items-center rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-800 hover:bg-blue-100">{r.name}{r.note ? ` (${r.note})` : ''}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          {local.sources?.length > 0 && (
+            <p className="text-xs text-slate-500">Fontes dos dados: {local.sources.map((src: { label: string; url: string }, i: number) => <React.Fragment key={src.url}>{i > 0 && ' · '}<a href={src.url} target="_blank" rel="noopener noreferrer" className="underline">{src.label}</a></React.Fragment>)}.</p>
+          )}
+        </div>
+      )}
+
       {localFaqs && (
         <section aria-labelledby="dsm-local-faq" className="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
-          <h2 id="dsm-local-faq" className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-display">Dúvidas frequentes sobre contabilidade no {location.name}</h2>
+          <h2 id="dsm-local-faq" className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-display">Dúvidas frequentes sobre contabilidade {whereText}</h2>
           <div className="mt-6 space-y-3">
             {localFaqs.map(({ q, a }) => (
               <details key={q} className="rounded-xl border border-slate-200 bg-white p-5">
@@ -435,9 +474,13 @@ export default function LocationPage() {
           <div className="text-center max-w-xl mx-auto space-y-4">
             <h3 className="text-xl font-bold font-display text-slate-900">Outras Regiões e Cidades Atendidas</h3>
             <p className="text-sm text-slate-650">
-              Morando perto de {location.name}? Confira outros portais de apoio exclusivos que preparamos para você ou consulte nossa calculadora de logística metropolitana.
+              A DSM atende os 75 bairros de Curitiba e as cidades da região metropolitana. Veja o guia de cidades, bairros e ônibus ou estime o deslocamento até o Bacacheri.
             </p>
             <div className="flex gap-4 justify-center">
+              <Link to="/contabilidade-em/regiao-metropolitana" className="text-blue-800 hover:text-blue-900 font-bold text-sm bg-blue-50 px-4 py-2 border border-blue-200 rounded-xl inline-flex items-center gap-1.5 transition-colors">
+                <span>Guia de Curitiba e região</span>
+                <ChevronRight size={14} />
+              </Link>
               <Link to="/calculadora-deslocamento" className="text-blue-800 hover:text-blue-900 font-bold text-sm bg-blue-50 px-4 py-2 border border-blue-200 rounded-xl inline-flex items-center gap-1.5 transition-colors">
                 <span>Calcular tempo RMC</span>
                 <ChevronRight size={14} />

@@ -12,6 +12,36 @@ const condoGuides = JSON.parse(fs.readFileSync(new URL('./src/data/condominios.j
 const regionalGuide = JSON.parse(fs.readFileSync(new URL('./src/data/guia-rmc.json', import.meta.url), 'utf8'));
 const regionalBody = fs.readFileSync(new URL('./src/data/guia-rmc.html', import.meta.url), 'utf8');
 const blogPosts = [trocar, history];
+import { buildLocalPage, initLocalFacts, localSchemas } from './src/data/localContent.js';
+initLocalFacts(JSON.parse(fs.readFileSync(new URL('./src/data/localFacts.json', import.meta.url), 'utf8')));
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Aplica o conteúdo local (localContent.js) a uma rota de bairro, vila, cidade ou estado.
+function withLocal(route, loc, curated) {
+  const local = buildLocalPage(loc);
+  if (!local) return route;
+  const r = { ...route, local, curated };
+  if (!curated) {
+    r.title = local.title;
+    r.description = local.description;
+    r.bodyTitle = local.h1;
+    r.keywords = local.keywords.join(', ');
+    r.faq = local.faq;
+  }
+  if (local.canonical) { r.canonical = local.canonical.replace(/^\//, ''); r.omitFromSitemap = true; }
+  return r;
+}
+function localBody(route) {
+  const l = route.local;
+  const sections = (route.curated ? l.sections.slice(0, 1) : l.sections).map(sec =>
+    '<section><h2>' + esc(sec.h2) + '</h2>' + (sec.paragraphs || []).slice(0, 1).map(t => '<p>' + esc(t) + '</p>').join('') +
+    (sec.list ? '<ul>' + sec.list.map(li => '<li><a href="' + li.href + '">' + esc(li.name) + '</a>: ' + esc(li.text) + '.</li>').join('') + '</ul>' : '') +
+    (sec.paragraphs || []).slice(1).map(t => '<p>' + esc(t) + '</p>').join('') + '</section>').join('');
+  const facts = '<dl>' + l.facts.map(f => '<dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd>').join('') + '</dl>';
+  const crumbs = '<nav aria-label="Você está aqui">' + l.breadcrumb.map(b => '<a href="' + b.href + '">' + esc(b.name) + '</a>').join(' / ') + '</nav>';
+  const related = l.related && l.related.length ? '<nav aria-label="' + esc(l.relatedTitle) + '"><h2>' + esc(l.relatedTitle) + '</h2><ul>' + l.related.map(x => '<li><a href="' + x.href + '">' + esc(x.name) + (x.note ? ' (' + esc(x.note) + ')' : '') + '</a></li>').join('') + '</ul></nav>' : '';
+  const sources = l.sources && l.sources.length ? '<p><small>Fontes dos dados: ' + l.sources.map(x => '<a href="' + x.url + '">' + esc(x.label) + '</a>').join(' · ') + '.</small></p>' : '';
+  return { crumbs, facts, sections, related, sources };
+}
 
 // Helper to normalized slugify text matching src/data/locations.ts
 function slugify(text) {
@@ -165,7 +195,7 @@ async function runPrerender() {
     const batel = b === 'Batel';
     const reviewedLocal = { 'Centro': 'Contabilidade mensal, consultoria fiscal e folha para empresas no Centro de Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.', 'Santa Felicidade': 'Contabilidade, folha de pagamento e impostos para restaurantes e empresas no Santa Felicidade, em Curitiba. A sede da DSM fica no Bacacheri.', 'Portão': 'Contabilidade mensal, departamento pessoal e folha para empresas no Portão, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.', 'Pinheirinho': 'Contabilidade, atendimento para MEI e folha de pagamento para empresas no Pinheirinho, em Curitiba. A sede da DSM fica no Bacacheri.', 'Boqueirão': 'Contabilidade mensal, consultoria fiscal e folha para o comércio e empresas no Boqueirão, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.', 'Cajuru': 'Contabilidade mensal, departamento pessoal e folha para empresas no Cajuru, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.', 'Sítio Cercado': 'Contabilidade, atendimento para MEI e abertura de empresas no Sítio Cercado, em Curitiba. A sede da DSM fica no Bacacheri.', 'Cidade Industrial (CIC)': 'Contabilidade, departamento pessoal e folha de pagamento para indústrias e empresas na Cidade Industrial (CIC), em Curitiba. A sede da DSM fica no Bacacheri.', 'Capão Raso': 'Contabilidade mensal, atendimento para MEI e folha para o comércio no Capão Raso, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.', 'Hauer': 'Contabilidade mensal, consultoria fiscal e folha para lojas e empresas no Hauer, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.', 'Campo Comprido': 'Contabilidade mensal, consultoria fiscal e folha para prestadores de serviços e empresas no Campo Comprido, em Curitiba. A sede da DSM fica no Bacacheri.', 'Uberaba': 'Contabilidade mensal, departamento pessoal e folha para oficinas e comércios no Uberaba, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.' }[b];
     const reviewed = sede || boaVista || aguaVerde || batel || !!reviewedLocal;
-    routes.push({
+    routes.push(withLocal({
       path: `contabilidade-em/curitiba/bairro-${slugify(b)}`,
       title: reviewed ? `Contabilidade no ${b}, Curitiba | DSM Contabilidade` : `Contabilidade e Abertura de Empresa no Bairro ${b} em Curitiba | DSM`,
       description: reviewedLocal ? reviewedLocal : boaVista ? 'Contabilidade mensal e folha para empresas do Boa Vista, em Curitiba. Saiba o que comparar antes de trocar de escritório. A sede da DSM fica no Bacacheri.' : aguaVerde ? 'Contabilidade mensal, consultoria fiscal e folha para empresas no Água Verde, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.' : batel ? 'Contabilidade mensal, consultoria fiscal e folha para empresas no Batel, em Curitiba. A sede da DSM fica no Bacacheri; fale com Davy Santos Morais.' : sede ? 'Contabilidade para empresas no Bacacheri, com atendimento na sede da DSM em Curitiba. Converse sobre abertura, troca de contador ou organização das rotinas da sua empresa.' : `Buscando escritório de contabilidade qualificado no bairro ${b} em Curitiba PR? Atendimento próximo de contador exclusivo e abertura ágil de CNPJ pela DSM.`,
@@ -174,43 +204,43 @@ async function runPrerender() {
       faq: faqData[slugify(b)],
       cartoon: ({ 'Centro': { src: '/images/cartoon/contabilidade-centro-cartoon.svg', alt: 'Ilustração em cartoon de contador da DSM conversando com lojista sobre contabilidade para empresas no Centro de Curitiba', caption: 'Contabilidade para empresas no Centro, com atendimento a partir da sede da DSM no Bacacheri.' }, 'Santa Felicidade': { src: '/images/cartoon/contabilidade-santa-felicidade-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM conversando com dono de restaurante sobre folha de pagamento no Santa Felicidade, Curitiba', caption: 'Folha de pagamento e impostos para restaurantes e empresas no Santa Felicidade.' }, 'Portão': { src: '/images/cartoon/contabilidade-portao-cartoon.svg', alt: 'Ilustração em cartoon de contador da DSM organizando departamento pessoal com empresária de comércio no Portão, Curitiba', caption: 'Departamento pessoal e folha de pagamento para empresas no Portão.' }, 'Pinheirinho': { src: '/images/cartoon/contabilidade-pinheirinho-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM ajudando microempreendedora MEI a abrir empresa no Pinheirinho, Curitiba', caption: 'Abertura de empresa e atendimento para MEI no Pinheirinho.' }, 'Boqueirão': { src: '/images/cartoon/contabilidade-boqueirao-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM conversando com lojista sobre impostos e contabilidade do comércio no Boqueirão, Curitiba', caption: 'Contabilidade e impostos para o comércio no Boqueirão.' }, 'Cajuru': { src: '/images/cartoon/contabilidade-cajuru-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM conversando com dono de oficina sobre folha de pagamento no Cajuru, Curitiba', caption: 'Folha de pagamento e departamento pessoal para empresas no Cajuru.' }, 'Sítio Cercado': { src: '/images/cartoon/contabilidade-sitio-cercado-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM ajudando microempreendedora de mercadinho a formalizar o negócio no Sítio Cercado, Curitiba', caption: 'Abertura de empresa e atendimento para MEI no Sítio Cercado.' }, 'Cidade Industrial (CIC)': { src: '/images/cartoon/contabilidade-cidade-industrial-cic-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM em reunião com gestor de indústria sobre folha de pagamento na Cidade Industrial (CIC), Curitiba', caption: 'Departamento pessoal e folha de pagamento para indústrias e empresas no CIC.' }, 'Capão Raso': { src: '/images/cartoon/contabilidade-capao-raso-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM conversando com comerciante MEI sobre abertura de empresa e impostos no Capão Raso, Curitiba', caption: 'Abertura de empresa e atendimento para MEI no comércio do Capão Raso.' }, 'Hauer': { src: '/images/cartoon/contabilidade-hauer-cartoon.svg', alt: 'Ilustração em cartoon de contador da DSM conversando com lojista sobre contabilidade e impostos no Hauer, Curitiba', caption: 'Contabilidade e impostos para lojas e empresas no Hauer.' }, 'Campo Comprido': { src: '/images/cartoon/contabilidade-campo-comprido-cartoon.svg', alt: 'Ilustração em cartoon de contadora da DSM em reunião com prestador de serviços sobre folha de pagamento no Campo Comprido, Curitiba', caption: 'Folha de pagamento e contabilidade para prestadores de serviços no Campo Comprido.' }, 'Uberaba': { src: '/images/cartoon/contabilidade-uberaba-cartoon.svg', alt: 'Ilustração em cartoon de contador da DSM conversando com dono de oficina sobre folha de pagamento e impostos no Uberaba, Curitiba', caption: 'Departamento pessoal e folha de pagamento para oficinas e comércios no Uberaba.' } })[b],
       priority: '0.7'
-    });
+    }, { name: b, slug: `curitiba/bairro-${slugify(b)}`, type: 'bairro_oficial' }, reviewed));
   });
 
   // 3. Add Popular/Vila neighborhoods (Curitiba)
   POPULAR_BAIRROS.forEach(b => {
-    routes.push({
+    routes.push(withLocal({
       path: `contabilidade-em/curitiba/bairro-${slugify(b)}`,
       title: `Contadores e Serviços Contábeis na Região de ${b}, Curitiba | DSM`,
       description: `Seu negócio na região de ${b} merece um contador dedicado! DSM Contabilidade alia tecnologia e atendimento humanizado para apuração fiscal no ${b}.`,
       keywords: `contabilidade ${b.toLowerCase()}, abrir empresa ${b.toLowerCase()} curitiba, assessoria fiscal ${b.toLowerCase()}`,
       bodyTitle: `Suporte Contábil e Registro de CNPJ em ${b}`,
       priority: '0.6'
-    });
+    }, { name: b, slug: `curitiba/bairro-${slugify(b)}`, type: 'bairro_popular' }, false));
   });
 
   // 4. Add Metropolitan Cities
   METRO_CITIES.forEach(c => {
-    routes.push({
+    routes.push(withLocal({
       path: `contabilidade-em/regiao-metropolitana/${slugify(c)}`,
       title: `Escritório de Contabilidade em ${c} — RMC Paraná | DSM Contabilidade`,
       description: `Atendimento contábil completo e regularização tributária para microempresas localizadas em ${c}, Paraná. Abrimos seu CNPJ sem burocracia excessiva!`,
       keywords: `contabilidade ${c.toLowerCase()}, escritorio de contabilidade em ${c.toLowerCase()}, abrir empresa em ${c.toLowerCase()}, contador ${c.toLowerCase()}`,
       bodyTitle: `Serviços Contábeis Premium e Consultoria em ${c}`,
       priority: '0.7'
-    });
+    }, { name: c, slug: `regiao-metropolitana/${slugify(c)}`, type: 'cidade_metropolitana' }, false));
   });
 
   // 5. Add Southern States
   TARGET_STATES.forEach(st => {
-    routes.push({
+    routes.push(withLocal({
       path: `contabilidade-em/estados/${slugify(st.name)}`,
       title: `Contabilidade Consultiva no Estado de ${st.name} | DSM Contabilidade`,
       description: `Parceria contábil, auditoria e assessoria empresarial para estabelecimentos em ${st.name}. Destacamo-nos pela experiência e ${st.desc}.`,
       keywords: `contabilidade ${st.name.toLowerCase()}, contabilidade ${st.code.toLowerCase()}, abrir empresa ${st.name.toLowerCase()}`,
       bodyTitle: `Planejamento Fiscal e Suporte Contábil no Estado de ${st.name}`,
-      priority: '0.8'
-    });
+      priority: '0.5'
+    }, { name: `${st.name} (${st.code})`, slug: `estados/${slugify(st.name)}`, type: 'estado' }, false));
   });
 
   routes.push(
@@ -227,7 +257,8 @@ async function runPrerender() {
     }
 
     const outputFilePath = path.join(routeDirPath, 'index.html');
-    const canonicalUrl = `https://www.dsmcontabilidade.digital/${route.path}`;
+    const canonicalUrl = `https://www.dsmcontabilidade.digital/${route.canonical || route.path}`;
+    const localHead = route.local ? localSchemas(route.local, canonicalUrl).map(sc => '<script type="application/ld+json">' + JSON.stringify(sc) + '</script>').join('') : '';
 
     // Schema LocalBusiness DSM
     const schemaIdentity = {
@@ -314,7 +345,7 @@ async function runPrerender() {
   <link rel="preconnect" href="https://api.whatsapp.com" />
   <script type="application/ld+json">${JSON.stringify(schemaIdentity)}</script>
   <script type="application/ld+json">${JSON.stringify(schemaPageDetails)}</script>
-  ${extraHead}${faqHead}
+  ${extraHead}${faqHead}${localHead}
 `;
 
     const internalDetails = route.path === 'calculadora-deslocamento' ? `
@@ -376,6 +407,7 @@ async function runPrerender() {
         <h2 id="dsm-local-faq">Dúvidas frequentes</h2>
         ${route.faq.map(f => `<h3>${f.q}</h3><p>${f.a}</p>`).join('')}
       </section>` : '';
+    const lb = route.local ? localBody(route) : null;
     // Static body to put inside <div id="root"> so bots see content on Ctrl+U
     const editorialBody = route.post ?
       '<nav aria-label="Você está aqui"><a href="/">Início</a> / <a href="/blog">Blog</a></nav>' +
@@ -425,19 +457,23 @@ async function runPrerender() {
       </header>
       
       <main>
+        ${lb ? lb.crumbs : ''}
         <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
           <h1 style="color: #0d1e3d; font-size: 32px; margin-top: 0; margin-bottom: 15px;">${route.bodyTitle}</h1>
-          <p style="font-size: 16px; color: #334155; margin-bottom: 25px;">${route.description}</p>
+          <p style="font-size: 16px; color: #334155; margin-bottom: 25px;">${route.local && !route.curated ? esc(route.local.lead) : route.description}</p>
+          ${lb ? lb.facts : ''}
           ${route.cartoon ? '<figure style="margin:0 0 25px"><img style="width:100%;height:auto;border-radius:12px" src="' + route.cartoon.src + '" alt="' + route.cartoon.alt + '" width="1000" height="704" loading="lazy" decoding="async"><figcaption style="font-size:14px;color:#475569;text-align:center;margin-top:10px">' + route.cartoon.caption + '</figcaption></figure>' : ''}
           <a href="https://api.whatsapp.com/send?phone=5541991430464" style="background-color: #16a34a; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">Falar com o Contador no WhatsApp: (41) 99143-0464</a>
         </div>
         
         ${internalDetails}
-        ${faqSection || (internalDetails ? '' : `<h2>Zelo, Credibilidade e Experiência</h2>
+        ${lb ? lb.sections + lb.related : ''}
+        ${faqSection || (internalDetails || lb ? '' : `<h2>Zelo, Credibilidade e Experiência</h2>
         <p>A DSM Contabilidade se destaca em Curitiba e Região Metropolitana pelo atendimento humanizado de contador exclusivo, planejamento tributário protetivo e suporte total para constituição e regularização de empresas de todos os portes.</p>`)}
         
         <h3>Contato & Sede Física</h3>
         <p>Visite-nos no Condomínio do Edifício Marsala, R. Dep. Atílio de Almeida Barbosa, 76 - CEP 82560-460 - Bairro Bacacheri / Boa Vista, Curitiba - PR. Telefone Comercial: (41) 99143-0464.</p>
+        ${lb ? lb.sources : ''}
       </main>
 
       <footer style="margin-top: 50px; border-t: 1px solid #1e293b; padding-top: 20px; font-size: 12px; color: #64748b; text-align: center;">

@@ -1,0 +1,890 @@
+{
+ "sources": {
+  "regionais": {
+   "label": "Prefeitura de Curitiba, Administrações Regionais (estimativas com base no Censo 2022 do IBGE)",
+   "url": "https://regionais.curitiba.pr.gov.br/"
+  },
+  "ibge": {
+   "label": "IBGE, Censo Demográfico 2022",
+   "url": "https://cidades.ibge.gov.br/"
+  },
+  "cpv": {
+   "label": "Prefeitura de Curitiba, Consulta Prévia de Viabilidade",
+   "url": "https://servicos.curitiba.pr.gov.br/consulta-previa-de-viabilidade-cpv-online/199"
+  },
+  "mei": {
+   "label": "Portal do Empreendedor (gov.br)",
+   "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei"
+  }
+ },
+ "curitiba": {
+  "population2022": 1773718,
+  "areaKm2": 434.892,
+  "bairrosOficiais": 75,
+  "regionais": 10
+ },
+ "campoComprido": "A porção sul do Campo Comprido é atendida pela Regional Fazendinha/Portão, e a porção norte, pela Regional Santa Felicidade.",
+ "regionais": [
+  {
+   "name": "Bairro Novo",
+   "population2022": 143307,
+   "url": "https://regionais.curitiba.pr.gov.br/conteudo/bairro-novo/1169",
+   "bairros": [
+    {
+     "name": "Ganchinho",
+     "slug": "ganchinho"
+    },
+    {
+     "name": "Sítio Cercado",
+     "slug": "sitio-cercado"
+    },
+    {
+     "name": "Umbará",
+     "slug": "umbara"
+    }
+   ]
+  },
+  {
+   "name": "Boa Vista",
+   "population2022": 249853,
+   "url": "https://regionais.curitiba.pr.gov.br/conteudo/boa-vista/1170",
+   "bairros": [
+    {
+     "name": "Abranches",
+     "slug": "abranches"
+    },
+    {
+     "name": "Atuba",
+     "slug": "atuba"
+    },
+    {
+     "name": "Bacacheri",
+     "slug": "bacacheri"
+    },
+    {
+     "name": "Bairro Alto",
+     "slug": "bairro-alto"
+    },
+    {
+     "name": "Barreirinha",
+     "slug": "barreirinha"
+    },
+    {
+     "name": "Boa Vista",
+     "slug": "boa-vista"
+    },
+    {
+     "name": "Cachoeira",
+     "slug": "cachoeira"
+    },
+    {
+     "name": "Pilarzinho",
+     "slug": "pilarzinho"
+    },
+    {
+     "name": "Santa Cândida",
+     "slug": "santa-candida"
+    },
+    {
+     "name": "São Lourenço",
+     "slug": "sao-lourenco"
+    },
+    {
+     "name": "Taboão",
+     "slug": "taboao"
+    },
+    {
+     "name": "Tingui",
+     "slug": "tingui"
+    }
+   ]
+  },
+  {
+   "name": "Boqueirão",
+   "population2022": 186766,
+   "url": "https://regionais.curitiba.pr.gov.br/conteudo/boqueirao/1171",
+   "bairros": [
+    {
+     "name": "Alto Boqueirão",
+     "slug": "alto-boqueirao"
+    },
+    {
+     "name": "Boqueirão",
+     "slug": "boqueirao"
+    },
+    {
+     "name": "Hauer",
+     "slug": "hauer"
+    },
+    {
+     "name": "Xaxim",
+     "slug": "xaxim"
+    }
+   ]
+  },
+  {
+   "name": "Cajuru",
+   "population2022": 214172,
+   "url": "https://regionais.curitiba.pr.gov.br/conteudo/cajuru/1172",
+   "bairros": [
+    {
+     "name": "Cajuru",
+     "slug": "cajuru"
+    },
+    {
+     "name": "Capão da Imbuia",
+     "slug": "capao-da-imbuia"
+    },
+    {
+     "name": "Guabirotuba",
+     "slug": "guabirotuba"
+    },
+    {
+     "name": "Jardim das Américas",
+     "slug": "jardim-das-americas"
+    },
+    {
+     "name": "Tarumã",
+     "slug": "taruma"
+    },
+    {
+     "name": "Uberaba",
+     "slug": "uberaba"
+    }
+   ]
+  },
+  {
+   "name": "CIC",
+   "population2022": 187040,
+   "url": "https://regionais.curitiba.pr.gov.br/conteudo/cic/1174",
+   "bairros": [
+    {
+     "name": "Augusta",
+     "slug": "augusta"
+    },
+    {
+     "name": "Cidade Industrial (CIC)",
+     "slug": "cidade-industrial-cic"
+    },
+    {
+     "name": "Riviera",
+     "slug": "riviera"
+    },
+    {
+     "name": "São Miguel",
+     "slug": "sao-miguel"
+    }
+   ]
+  },
+  {
+   "name": "Fazendinha/Portão",
+   "population2022": 203702,
+   "url": "https://regionais.curitiba.pr.gov.br/conteudo/fazendinhaportao/1175",
+   "bairros": [
+    {
+     "name": "Água Verde",
+     "slug": "agua-verde"
+    },
+    {
+     "name": "Campo Comprido",
+     "slug": "campo-comprido"
+    },
+    {
+     "name": "Fazendinha",
+     "slug": "fazendinha"
+    },
+    {
+     "name": "Guaíra",
+     "slug": "guaira"
+    },
+    {
+     "name": "Parolin",
+     "slug": "parolin"
+    },
+    {
+     "name": "Portão",
+     "slug": "portao"
+    },
+    {
+     "name": "Santa Quitéria",
+     "slug": "santa-quiteria"
+    },
+    {
+     "name": "Seminário",
+     "slug": "seminario"
+    },
+    {
+     "name": "Vila Izabel",
+     "slug": "vila-izabel"
+    }
+   ]
+  },
+  {
+   "name": "Matriz",
+   "population2022": 203704,
+   "url": "https://regionais.curitiba.pr.gov.br/conteudo/matriz/1176",
+   "bairros": [
+    {
+     "name": "Ahú",
+     "slug": "ahu"
+    },
+    {
+     "name": "Alto da Glória",
+     "slug": "alto-da-gloria"
+    },
+    {
+     "name": "Alto da Rua XV",
+     "slug": "alto-da-rua-xv"
+    },
+    {
+     "name": "Batel",
+     "slug": "batel"
+    },
+    {
+     "name": "Bigorrilho",
+     "slug": "bigorrilho"
+    },
+    {
+     "name": "Bom Retiro",
+     "slug": "bom-retiro"
+    },
+    {
+     "name": "Cabral",
+     "slug": "cabral"
+    },
+    {
+     "name": "Centro",
+     "slug": "centro"
+    },
+    {
+     "name": "Centro Cívico",
+     "slug": "centro-civico"
+    },
+    {
+     "name": "Cristo Rei",
+     "slug": "cristo-rei"
+    },
+    {
+     "name": "Hugo Lange",
+     "slug": "hugo-lange"
+    },
+    {
+     "name": "Jardim Botânico",
+     "slug": "jardim-botanico"
+    },
+    {
+     "name": "Jardim Social",
+     "slug": "jardim-social"
+    },
+    {
+     "name": "Juvevê",
+     "slug": "juveve"
+    },
+    {
+     "name": "Mercês",
+     "slug": "merces"
+    },
+    {
+     "name": "Prado Velho",
+     "slug": "prado-velho"
+    },
+    {
+     "name": "Rebouças",
+     "slug": "reboucas"
+    },
+    {
+     "name": "São Francisco",
+     "slug": "sao-francisco"
+    }
+   ]
+  },
+  {
+   "name": "Pinheirinho",
+   "population2022": 153098,
+   "url": "https://regionais.curitiba.pr.gov.br/conteudo/pinheirinho/1177",
+   "bairros": [
+    {
+     "name": "Capão Raso",
+     "slug": "capao-raso"
+    },
+    {
+     "name": "Fanny",
+     "slug": "fanny"
+    },
+    {
+     "name": "Lindóia",
+     "slug": "lindoia"
+    },
+    {
+     "name": "Novo Mundo",
+     "slug": "novo-mundo"
+    },
+    {
+     "name": "Pinheirinho",
+     "slug": "pinheirinho"
+    }
+   ]
+  },
+  {
+   "name": "Santa Felicidade",
+   "population2022": 128101,
+   "url": "https://regionais.curitiba.pr.gov.br/conteudo/santa-felicidade/1178",
+   "bairros": [
+    {
+     "name": "Butiatuvinha",
+     "slug": "butiatuvinha"
+    },
+    {
+     "name": "Campina do Siqueira",
+     "slug": "campina-do-siqueira"
+    },
+    {
+     "name": "Campo Comprido",
+     "slug": "campo-comprido"
+    },
+    {
+     "name": "Cascatinha",
+     "slug": "cascatinha"
+    },
+    {
+     "name": "Lamenha Pequena",
+     "slug": "lamenha-pequena"
+    },
+    {
+     "name": "Mossunguê",
+     "slug": "mossungue"
+    },
+    {
+     "name": "Orleans",
+     "slug": "orleans"
+    },
+    {
+     "name": "Santa Felicidade",
+     "slug": "santa-felicidade"
+    },
+    {
+     "name": "Santo Inácio",
+     "slug": "santo-inacio"
+    },
+    {
+     "name": "São Braz",
+     "slug": "sao-braz"
+    },
+    {
+     "name": "São João",
+     "slug": "sao-joao"
+    },
+    {
+     "name": "Vista Alegre",
+     "slug": "vista-alegre"
+    }
+   ]
+  },
+  {
+   "name": "Tatuquara",
+   "population2022": 103975,
+   "url": "https://regionais.curitiba.pr.gov.br/conteudo/tatuquara/1179",
+   "bairros": [
+    {
+     "name": "Campo de Santana",
+     "slug": "campo-de-santana"
+    },
+    {
+     "name": "Caximba",
+     "slug": "caximba"
+    },
+    {
+     "name": "Tatuquara",
+     "slug": "tatuquara"
+    }
+   ]
+  }
+ ],
+ "vilas": {
+  "vila-sandra": {
+   "parent": "Cidade Industrial (CIC)",
+   "parentSlug": "cidade-industrial-cic",
+   "regional": "CIC"
+  },
+  "neoville": {
+   "parent": "Cidade Industrial (CIC)",
+   "note": "Neoville é o nome de uma região planejada dentro da Cidade Industrial (CIC); não é um bairro oficial.",
+   "parentSlug": "cidade-industrial-cic",
+   "regional": "CIC"
+  },
+  "vitoria-regia": {
+   "parent": "Cidade Industrial (CIC)",
+   "parentSlug": "cidade-industrial-cic",
+   "regional": "CIC"
+  },
+  "caiua": {
+   "parent": "Cidade Industrial (CIC)",
+   "parentSlug": "cidade-industrial-cic",
+   "regional": "CIC"
+  },
+  "sabara": {
+   "parent": "Cidade Industrial (CIC)",
+   "parentSlug": "cidade-industrial-cic",
+   "regional": "CIC"
+  },
+  "vila-verde": {
+   "parent": "Cidade Industrial (CIC)",
+   "parentSlug": "cidade-industrial-cic",
+   "regional": "CIC"
+  },
+  "nossa-senhora-da-luz": {
+   "parent": "Cidade Industrial (CIC)",
+   "note": "A Vila Nossa Senhora da Luz, na CIC, foi o primeiro conjunto habitacional da Cohab Curitiba.",
+   "parentSlug": "cidade-industrial-cic",
+   "regional": "CIC"
+  },
+  "vila-torres": {
+   "parent": "Prado Velho",
+   "parentSlug": "prado-velho",
+   "regional": "Matriz"
+  },
+  "vila-das-torres": {
+   "parent": "Prado Velho",
+   "canonical": "vila-torres",
+   "parentSlug": "prado-velho",
+   "regional": "Matriz"
+  },
+  "vila-pantanal": {
+   "parent": "Alto Boqueirão",
+   "parentSlug": "alto-boqueirao",
+   "regional": "Boqueirão"
+  },
+  "vila-oficinas": {
+   "regional": "Cajuru"
+  },
+  "vila-osternack": {
+   "regional": "Bairro Novo"
+  },
+  "vila-audi": {
+   "parent": "Uberaba",
+   "parentSlug": "uberaba",
+   "regional": "Cajuru"
+  },
+  "vila-parolin": {
+   "parent": "Parolin",
+   "parentSlug": "parolin",
+   "regional": "Fazendinha/Portão"
+  },
+  "vila-hauer": {
+   "parent": "Hauer",
+   "parentSlug": "hauer",
+   "regional": "Boqueirão"
+  },
+  "vila-guaira": {
+   "parent": "Guaíra",
+   "parentSlug": "guaira",
+   "regional": "Fazendinha/Portão"
+  },
+  "augusta-regiao": {
+   "parent": "Augusta",
+   "canonicalOfficial": "augusta",
+   "parentSlug": "augusta",
+   "regional": "CIC"
+  },
+  "riviera-regiao": {
+   "parent": "Riviera",
+   "canonicalOfficial": "riviera",
+   "parentSlug": "riviera",
+   "regional": "CIC"
+  },
+  "sao-miguel-regiao": {
+   "parent": "São Miguel",
+   "canonicalOfficial": "sao-miguel",
+   "parentSlug": "sao-miguel",
+   "regional": "CIC"
+  },
+  "pinheirinho-velho": {
+   "canonicalOfficial": "pinheirinho",
+   "parentHint": "Pinheirinho"
+  },
+  "portao-velho": {
+   "canonicalOfficial": "portao",
+   "parentHint": "Portão"
+  },
+  "capao-raso-velho": {
+   "canonicalOfficial": "capao-raso",
+   "parentHint": "Capão Raso"
+  },
+  "sitio-cercado-velho": {
+   "canonicalOfficial": "sitio-cercado",
+   "parentHint": "Sítio Cercado"
+  },
+  "cic-central": {
+   "canonicalOfficial": "cidade-industrial-cic",
+   "parentHint": "Cidade Industrial (CIC)"
+  },
+  "jardim-gabineto": {
+   "canonical": "gabineto"
+  },
+  "jardim-itatiaia": {
+   "canonical": "itatiaia"
+  }
+ },
+ "cities": {
+  "sao-jose-dos-pinhais": {
+   "name": "São José dos Pinhais",
+   "ibge": 4125506,
+   "population2022": 329628,
+   "areaKm2": 946.435,
+   "density": 348.28,
+   "lat": -25.5313,
+   "lng": -49.2031,
+   "kmFromDSM": 15,
+   "nearest": [
+    {
+     "slug": "pinhais",
+     "km": 10
+    },
+    {
+     "slug": "fazenda-rio-grande",
+     "km": 18
+    },
+    {
+     "slug": "araucaria",
+     "km": 21
+    }
+   ]
+  },
+  "pinhais": {
+   "name": "Pinhais",
+   "ibge": 4119152,
+   "population2022": 127019,
+   "areaKm2": 60.869,
+   "density": 2086.76,
+   "lat": -25.4429,
+   "lng": -49.1927,
+   "kmFromDSM": 6,
+   "nearest": [
+    {
+     "slug": "sao-jose-dos-pinhais",
+     "km": 10
+    },
+    {
+     "slug": "quatro-barras",
+     "km": 14
+    },
+    {
+     "slug": "colombo",
+     "km": 17
+    }
+   ]
+  },
+  "colombo": {
+   "name": "Colombo",
+   "ibge": 4105805,
+   "population2022": 232212,
+   "areaKm2": 197.58,
+   "density": 1175.28,
+   "lat": -25.2925,
+   "lng": -49.2262,
+   "kmFromDSM": 12,
+   "nearest": [
+    {
+     "slug": "almirante-tamandare",
+     "km": 8
+    },
+    {
+     "slug": "rio-branco-do-sul",
+     "km": 14
+    },
+    {
+     "slug": "itaperucu",
+     "km": 14
+    }
+   ]
+  },
+  "araucaria": {
+   "name": "Araucária",
+   "ibge": 4101804,
+   "population2022": 151666,
+   "areaKm2": 469.24,
+   "density": 323.22,
+   "lat": -25.5859,
+   "lng": -49.4047,
+   "kmFromDSM": 27,
+   "nearest": [
+    {
+     "slug": "fazenda-rio-grande",
+     "km": 13
+    },
+    {
+     "slug": "campo-largo",
+     "km": 19
+    },
+    {
+     "slug": "sao-jose-dos-pinhais",
+     "km": 21
+    }
+   ]
+  },
+  "almirante-tamandare": {
+   "name": "Almirante Tamandaré",
+   "ibge": 4100400,
+   "population2022": 119825,
+   "areaKm2": 194.228,
+   "density": 616.93,
+   "lat": -25.3188,
+   "lng": -49.3037,
+   "kmFromDSM": 12,
+   "nearest": [
+    {
+     "slug": "colombo",
+     "km": 8
+    },
+    {
+     "slug": "itaperucu",
+     "km": 12
+    },
+    {
+     "slug": "rio-branco-do-sul",
+     "km": 14
+    }
+   ]
+  },
+  "campo-largo": {
+   "name": "Campo Largo",
+   "ibge": 4104204,
+   "population2022": 136327,
+   "areaKm2": 1243.551,
+   "density": 109.63,
+   "lat": -25.4525,
+   "lng": -49.529,
+   "kmFromDSM": 30,
+   "nearest": [
+    {
+     "slug": "campo-magro",
+     "km": 12
+    },
+    {
+     "slug": "balsa-nova",
+     "km": 17
+    },
+    {
+     "slug": "araucaria",
+     "km": 19
+    }
+   ]
+  },
+  "campo-magro": {
+   "name": "Campo Magro",
+   "ibge": 4104253,
+   "population2022": 30160,
+   "areaKm2": 275.352,
+   "density": 109.53,
+   "lat": -25.3687,
+   "lng": -49.4501,
+   "kmFromDSM": 22,
+   "nearest": [
+    {
+     "slug": "campo-largo",
+     "km": 12
+    },
+    {
+     "slug": "almirante-tamandare",
+     "km": 16
+    },
+    {
+     "slug": "itaperucu",
+     "km": 20
+    }
+   ]
+  },
+  "fazenda-rio-grande": {
+   "name": "Fazenda Rio Grande",
+   "ibge": 4107652,
+   "population2022": 148873,
+   "areaKm2": 116.678,
+   "density": 1275.93,
+   "lat": -25.6624,
+   "lng": -49.3073,
+   "kmFromDSM": 30,
+   "nearest": [
+    {
+     "slug": "mandirituba",
+     "km": 13
+    },
+    {
+     "slug": "araucaria",
+     "km": 13
+    },
+    {
+     "slug": "sao-jose-dos-pinhais",
+     "km": 18
+    }
+   ]
+  },
+  "quatro-barras": {
+   "name": "Quatro Barras",
+   "ibge": 4120804,
+   "population2022": 24191,
+   "areaKm2": 180.471,
+   "density": 134.04,
+   "lat": -25.3673,
+   "lng": -49.0763,
+   "kmFromDSM": 16,
+   "nearest": [
+    {
+     "slug": "campina-grande-do-sul",
+     "km": 7
+    },
+    {
+     "slug": "pinhais",
+     "km": 14
+    },
+    {
+     "slug": "colombo",
+     "km": 17
+    }
+   ]
+  },
+  "campina-grande-do-sul": {
+   "name": "Campina Grande do Sul",
+   "ibge": 4104006,
+   "population2022": 47825,
+   "areaKm2": 539.245,
+   "density": 88.69,
+   "lat": -25.3044,
+   "lng": -49.0551,
+   "kmFromDSM": 21,
+   "nearest": [
+    {
+     "slug": "quatro-barras",
+     "km": 7
+    },
+    {
+     "slug": "colombo",
+     "km": 17
+    },
+    {
+     "slug": "pinhais",
+     "km": 21
+    }
+   ]
+  },
+  "mandirituba": {
+   "name": "Mandirituba",
+   "ibge": 4114302,
+   "population2022": 27439,
+   "areaKm2": 379.179,
+   "density": 72.36,
+   "lat": -25.777,
+   "lng": -49.3282,
+   "kmFromDSM": 43,
+   "nearest": [
+    {
+     "slug": "fazenda-rio-grande",
+     "km": 13
+    },
+    {
+     "slug": "tijucas-do-sul",
+     "km": 22
+    },
+    {
+     "slug": "araucaria",
+     "km": 23
+    }
+   ]
+  },
+  "balsa-nova": {
+   "name": "Balsa Nova",
+   "ibge": 4102307,
+   "population2022": 13395,
+   "areaKm2": 348.926,
+   "density": 38.39,
+   "lat": -25.5804,
+   "lng": -49.6291,
+   "kmFromDSM": 45,
+   "nearest": [
+    {
+     "slug": "campo-largo",
+     "km": 17
+    },
+    {
+     "slug": "araucaria",
+     "km": 23
+    },
+    {
+     "slug": "campo-magro",
+     "km": 30
+    }
+   ]
+  },
+  "rio-branco-do-sul": {
+   "name": "Rio Branco do Sul",
+   "ibge": 4122206,
+   "population2022": 37558,
+   "areaKm2": 811.425,
+   "density": 46.29,
+   "lat": -25.1892,
+   "lng": -49.3115,
+   "kmFromDSM": 25,
+   "nearest": [
+    {
+     "slug": "itaperucu",
+     "km": 5
+    },
+    {
+     "slug": "colombo",
+     "km": 14
+    },
+    {
+     "slug": "almirante-tamandare",
+     "km": 14
+    }
+   ]
+  },
+  "itaperucu": {
+   "name": "Itaperuçu",
+   "ibge": 4111258,
+   "population2022": 31217,
+   "areaKm2": 322.991,
+   "density": 96.65,
+   "lat": -25.2193,
+   "lng": -49.3454,
+   "kmFromDSM": 23,
+   "nearest": [
+    {
+     "slug": "rio-branco-do-sul",
+     "km": 5
+    },
+    {
+     "slug": "almirante-tamandare",
+     "km": 12
+    },
+    {
+     "slug": "colombo",
+     "km": 14
+    }
+   ]
+  },
+  "tijucas-do-sul": {
+   "name": "Tijucas do Sul",
+   "ibge": 4127601,
+   "population2022": 17621,
+   "areaKm2": 671.889,
+   "density": 26.23,
+   "lat": -25.9311,
+   "lng": -49.195,
+   "kmFromDSM": 59,
+   "nearest": [
+    {
+     "slug": "mandirituba",
+     "km": 22
+    },
+    {
+     "slug": "fazenda-rio-grande",
+     "km": 32
+    },
+    {
+     "slug": "araucaria",
+     "km": 44
+    }
+   ]
+  }
+ }
+}

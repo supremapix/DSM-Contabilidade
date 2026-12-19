@@ -17,6 +17,7 @@ interface EnhancedSEOProps {
   editorialImage?: { url: string; alt: string; width: number; height: number };
   locationName?: string;
   faq?: { q: string; a: string }[];
+  extraSchemas?: Record<string, any>[];
 }
 
 export default function EnhancedSEO({
@@ -28,7 +29,8 @@ export default function EnhancedSEO({
   schema,
   editorialImage,
   locationName,
-  faq
+  faq,
+  extraSchemas = []
 }: EnhancedSEOProps) {
   const { pathname } = useLocation();
   const currentUrl = canonicalUrl || new URL(pathname, 'https://www.dsmcontabilidade.digital').href;
@@ -176,6 +178,9 @@ export default function EnhancedSEO({
       <script type="application/ld+json">
         {JSON.stringify(pageSchema)}
       </script>
+      {extraSchemas.map((sc, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(sc)}</script>
+      ))}
       {faq && faq.length > 0 && (
         <script type="application/ld+json">
           {JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })}

@@ -1632,5 +1632,205 @@
       "q": "Como começo a contabilidade da minha empresa no Cristo Rei com a DSM?",
       "a": "Chame a DSM no WhatsApp (41) 99143-0464, informe que sua empresa fica no Cristo Rei e conte o que você precisa: abertura, troca de contador, folha de pagamento ou organização dos impostos. A equipe responde com os próximos passos."
     }
+  ],
+  "ahu": [
+    {
+      "q": "A DSM tem sede no Ahú?",
+      "a": "Não. A sede da DSM fica no Bacacheri, na Rua Deputado Atílio de Almeida Barbosa, 76, em Curitiba. Empresas e profissionais no Ahú são atendidos a partir dessa sede, à distância ou presencialmente com horário combinado."
+    },
+    {
+      "q": "Como funciona o atendimento contábil para empresas no Ahú?",
+      "a": "Você começa pelo WhatsApp (41) 99143-0464, contando sua atividade e o que precisa organizar. Depois a equipe combina o envio de documentos, as rotinas mensais e o contato responsável pelo seu atendimento."
+    },
+    {
+      "q": "Quanto custa abrir uma empresa morando ou trabalhando no Ahú?",
+      "a": "A DSM faz abertura de empresas com preço excelente e ótimo custo-benefício. O valor exato depende do tipo de empresa e da atividade, por isso a equipe passa a condição pelo WhatsApp após entender o seu caso — sem valor fechado inventado antes da conversa."
+    },
+    {
+      "q": "O contrato de contabilidade para empresas no Ahú tem fidelidade?",
+      "a": "Não. O contrato de prestação de serviço da DSM é por tempo indeterminado e pode ser rescindido por ambas as partes a qualquer momento, sem fidelidade."
+    },
+    {
+      "q": "Quem é MEI no Ahú pode ser atendido pela DSM?",
+      "a": "Sim. A DSM atende MEI com orientação sobre obrigações, emissão de guias, controle do faturamento e o momento certo de migrar para microempresa quando o negócio cresce."
+    },
+    {
+      "q": "A DSM faz folha de pagamento para empresas no Ahú?",
+      "a": "Sim. A DSM tem setor de departamento pessoal que faz a folha de pagamento para todas as empresas atendidas, cuidando de admissões, férias, encargos e obrigações trabalhistas do seu time."
+    },
+    {
+      "q": "Quem cuida dos impostos de uma empresa no Ahú?",
+      "a": "A DSM faz a geração e a apuração de todos os impostos das empresas atendidas, acompanhando vencimentos e guias para você não pagar multa por atraso nem imposto a maior por falta de conferência."
+    },
+    {
+      "q": "Vale a pena trocar de contador estando no Ahú?",
+      "a": "Se o atendimento demora, as guias chegam em cima da hora ou você não sabe quanto paga de imposto, vale conversar. A DSM organiza a transição a partir da sede no Bacacheri, sem você precisar sair do Ahú: o contato é pelo WhatsApp e pelos canais combinados."
+    },
+    {
+      "q": "Que tipos de empresa no Ahú a DSM atende?",
+      "a": "A DSM atende escritórios de advocacia, clínicas e prestadores de serviços da Av. Anita Garibaldi e da região do Juizado e do Tribunal, além de MEI, prestadores de serviços e empresas de outros ramos, com contabilidade mensal, abertura de empresa, departamento pessoal e consultoria fiscal."
+    },
+    {
+      "q": "Como a localização no Ahú ajuda quem busca um contador?",
+      "a": "O Ahú fica na região da Av. Anita Garibaldi, com movimento ligado ao Juizado e ao Tribunal e muitos escritórios e serviços no entorno. Quem empreende na região ganha tempo resolvendo a contabilidade à distância com a DSM, mantendo atendimento próximo e humano a partir do Bacacheri."
+    },
+    {
+      "q": "Posso abrir minha empresa no Ahú sem sair de casa?",
+      "a": "Na maior parte do processo, sim: a conversa inicial, o envio de documentos e as orientações são feitos à distância. Quando algum passo exigir presença ou assinatura, a equipe avisa com antecedência e combina o melhor caminho."
+    },
+    {
+      "q": "Como começo a contabilidade da minha empresa no Ahú com a DSM?",
+      "a": "Chame a DSM no WhatsApp (41) 99143-0464, informe que sua empresa fica no Ahú e conte o que você precisa: abertura, troca de contador, folha de pagamento ou organização dos impostos. A equipe responde com os próximos passos."
+    }
+  ],
+  "jardim-botanico": [
+    {
+      "q": "A DSM tem sede no Jardim Botânico?",
+      "a": "Não. A sede da DSM fica no Bacacheri, na Rua Deputado Atílio de Almeida Barbosa, 76, em Curitiba. Empresas e profissionais no Jardim Botânico são atendidos a partir dessa sede, à distância ou presencialmente com horário combinado."
+    },
+    {
+      "q": "Como funciona o atendimento contábil para empresas no Jardim Botânico?",
+      "a": "Você começa pelo WhatsApp (41) 99143-0464, contando sua atividade e o que precisa organizar. Depois a equipe combina o envio de documentos, as rotinas mensais e o contato responsável pelo seu atendimento."
+    },
+    {
+      "q": "Quanto custa abrir uma empresa morando ou trabalhando no Jardim Botânico?",
+      "a": "A DSM faz abertura de empresas com preço excelente e ótimo custo-benefício. O valor exato depende do tipo de empresa e da atividade, por isso a equipe passa a condição pelo WhatsApp após entender o seu caso — sem valor fechado inventado antes da conversa."
+    },
+    {
+      "q": "O contrato de contabilidade para empresas no Jardim Botânico tem fidelidade?",
+      "a": "Não. O contrato de prestação de serviço da DSM é por tempo indeterminado e pode ser rescindido por ambas as partes a qualquer momento, sem fidelidade."
+    },
+    {
+      "q": "Quem é MEI no Jardim Botânico pode ser atendido pela DSM?",
+      "a": "Sim. A DSM atende MEI com orientação sobre obrigações, emissão de guias, controle do faturamento e o momento certo de migrar para microempresa quando o negócio cresce."
+    },
+    {
+      "q": "A DSM faz folha de pagamento para empresas no Jardim Botânico?",
+      "a": "Sim. A DSM tem setor de departamento pessoal que faz a folha de pagamento para todas as empresas atendidas, cuidando de admissões, férias, encargos e obrigações trabalhistas do seu time."
+    },
+    {
+      "q": "Quem cuida dos impostos de uma empresa no Jardim Botânico?",
+      "a": "A DSM faz a geração e a apuração de todos os impostos das empresas atendidas, acompanhando vencimentos e guias para você não pagar multa por atraso nem imposto a maior por falta de conferência."
+    },
+    {
+      "q": "Vale a pena trocar de contador estando no Jardim Botânico?",
+      "a": "Se o atendimento demora, as guias chegam em cima da hora ou você não sabe quanto paga de imposto, vale conversar. A DSM organiza a transição a partir da sede no Bacacheri, sem você precisar sair do Jardim Botânico: o contato é pelo WhatsApp e pelos canais combinados."
+    },
+    {
+      "q": "Que tipos de empresa no Jardim Botânico a DSM atende?",
+      "a": "A DSM atende comércios, restaurantes e prestadores de serviços da Av. Prefeito Lothário Meissner e do entorno do Jardim Botânico de Curitiba, além de MEI, prestadores de serviços e empresas de outros ramos, com contabilidade mensal, abertura de empresa, departamento pessoal e consultoria fiscal."
+    },
+    {
+      "q": "Como a localização no Jardim Botânico ajuda quem busca um contador?",
+      "a": "O Jardim Botânico é o bairro do Jardim Botânico de Curitiba, um dos cartões-postais da cidade, com comércio e serviços ao longo da Av. Prefeito Lothário Meissner. Quem empreende na região ganha tempo resolvendo a contabilidade à distância com a DSM, mantendo atendimento próximo e humano a partir do Bacacheri."
+    },
+    {
+      "q": "Posso abrir minha empresa no Jardim Botânico sem sair de casa?",
+      "a": "Na maior parte do processo, sim: a conversa inicial, o envio de documentos e as orientações são feitos à distância. Quando algum passo exigir presença ou assinatura, a equipe avisa com antecedência e combina o melhor caminho."
+    },
+    {
+      "q": "Como começo a contabilidade da minha empresa no Jardim Botânico com a DSM?",
+      "a": "Chame a DSM no WhatsApp (41) 99143-0464, informe que sua empresa fica no Jardim Botânico e conte o que você precisa: abertura, troca de contador, folha de pagamento ou organização dos impostos. A equipe responde com os próximos passos."
+    }
+  ],
+  "jardim-das-americas": [
+    {
+      "q": "A DSM tem sede no Jardim das Américas?",
+      "a": "Não. A sede da DSM fica no Bacacheri, na Rua Deputado Atílio de Almeida Barbosa, 76, em Curitiba. Empresas e profissionais no Jardim das Américas são atendidos a partir dessa sede, à distância ou presencialmente com horário combinado."
+    },
+    {
+      "q": "Como funciona o atendimento contábil para empresas no Jardim das Américas?",
+      "a": "Você começa pelo WhatsApp (41) 99143-0464, contando sua atividade e o que precisa organizar. Depois a equipe combina o envio de documentos, as rotinas mensais e o contato responsável pelo seu atendimento."
+    },
+    {
+      "q": "Quanto custa abrir uma empresa morando ou trabalhando no Jardim das Américas?",
+      "a": "A DSM faz abertura de empresas com preço excelente e ótimo custo-benefício. O valor exato depende do tipo de empresa e da atividade, por isso a equipe passa a condição pelo WhatsApp após entender o seu caso — sem valor fechado inventado antes da conversa."
+    },
+    {
+      "q": "O contrato de contabilidade para empresas no Jardim das Américas tem fidelidade?",
+      "a": "Não. O contrato de prestação de serviço da DSM é por tempo indeterminado e pode ser rescindido por ambas as partes a qualquer momento, sem fidelidade."
+    },
+    {
+      "q": "Quem é MEI no Jardim das Américas pode ser atendido pela DSM?",
+      "a": "Sim. A DSM atende MEI com orientação sobre obrigações, emissão de guias, controle do faturamento e o momento certo de migrar para microempresa quando o negócio cresce."
+    },
+    {
+      "q": "A DSM faz folha de pagamento para empresas no Jardim das Américas?",
+      "a": "Sim. A DSM tem setor de departamento pessoal que faz a folha de pagamento para todas as empresas atendidas, cuidando de admissões, férias, encargos e obrigações trabalhistas do seu time."
+    },
+    {
+      "q": "Quem cuida dos impostos de uma empresa no Jardim das Américas?",
+      "a": "A DSM faz a geração e a apuração de todos os impostos das empresas atendidas, acompanhando vencimentos e guias para você não pagar multa por atraso nem imposto a maior por falta de conferência."
+    },
+    {
+      "q": "Vale a pena trocar de contador estando no Jardim das Américas?",
+      "a": "Se o atendimento demora, as guias chegam em cima da hora ou você não sabe quanto paga de imposto, vale conversar. A DSM organiza a transição a partir da sede no Bacacheri, sem você precisar sair do Jardim das Américas: o contato é pelo WhatsApp e pelos canais combinados."
+    },
+    {
+      "q": "Que tipos de empresa no Jardim das Américas a DSM atende?",
+      "a": "A DSM atende lojas, comércios e prestadores de serviços da Av. Nossa Senhora de Lourdes e do comércio de bairro da região, além de MEI, prestadores de serviços e empresas de outros ramos, com contabilidade mensal, abertura de empresa, departamento pessoal e consultoria fiscal."
+    },
+    {
+      "q": "Como a localização no Jardim das Américas ajuda quem busca um contador?",
+      "a": "O Jardim das Américas fica próximo ao Jardim Botânico e à Linha Verde, com comércio de bairro concentrado na Av. Nossa Senhora de Lourdes. Quem empreende na região ganha tempo resolvendo a contabilidade à distância com a DSM, mantendo atendimento próximo e humano a partir do Bacacheri."
+    },
+    {
+      "q": "Posso abrir minha empresa no Jardim das Américas sem sair de casa?",
+      "a": "Na maior parte do processo, sim: a conversa inicial, o envio de documentos e as orientações são feitos à distância. Quando algum passo exigir presença ou assinatura, a equipe avisa com antecedência e combina o melhor caminho."
+    },
+    {
+      "q": "Como começo a contabilidade da minha empresa no Jardim das Américas com a DSM?",
+      "a": "Chame a DSM no WhatsApp (41) 99143-0464, informe que sua empresa fica no Jardim das Américas e conte o que você precisa: abertura, troca de contador, folha de pagamento ou organização dos impostos. A equipe responde com os próximos passos."
+    }
+  ],
+  "capao-da-imbuia": [
+    {
+      "q": "A DSM tem sede no Capão da Imbuia?",
+      "a": "Não. A sede da DSM fica no Bacacheri, na Rua Deputado Atílio de Almeida Barbosa, 76, em Curitiba. Empresas e profissionais no Capão da Imbuia são atendidos a partir dessa sede, à distância ou presencialmente com horário combinado."
+    },
+    {
+      "q": "Como funciona o atendimento contábil para empresas no Capão da Imbuia?",
+      "a": "Você começa pelo WhatsApp (41) 99143-0464, contando sua atividade e o que precisa organizar. Depois a equipe combina o envio de documentos, as rotinas mensais e o contato responsável pelo seu atendimento."
+    },
+    {
+      "q": "Quanto custa abrir uma empresa morando ou trabalhando no Capão da Imbuia?",
+      "a": "A DSM faz abertura de empresas com preço excelente e ótimo custo-benefício. O valor exato depende do tipo de empresa e da atividade, por isso a equipe passa a condição pelo WhatsApp após entender o seu caso — sem valor fechado inventado antes da conversa."
+    },
+    {
+      "q": "O contrato de contabilidade para empresas no Capão da Imbuia tem fidelidade?",
+      "a": "Não. O contrato de prestação de serviço da DSM é por tempo indeterminado e pode ser rescindido por ambas as partes a qualquer momento, sem fidelidade."
+    },
+    {
+      "q": "Quem é MEI no Capão da Imbuia pode ser atendido pela DSM?",
+      "a": "Sim. A DSM atende MEI com orientação sobre obrigações, emissão de guias, controle do faturamento e o momento certo de migrar para microempresa quando o negócio cresce."
+    },
+    {
+      "q": "A DSM faz folha de pagamento para empresas no Capão da Imbuia?",
+      "a": "Sim. A DSM tem setor de departamento pessoal que faz a folha de pagamento para todas as empresas atendidas, cuidando de admissões, férias, encargos e obrigações trabalhistas do seu time."
+    },
+    {
+      "q": "Quem cuida dos impostos de uma empresa no Capão da Imbuia?",
+      "a": "A DSM faz a geração e a apuração de todos os impostos das empresas atendidas, acompanhando vencimentos e guias para você não pagar multa por atraso nem imposto a maior por falta de conferência."
+    },
+    {
+      "q": "Vale a pena trocar de contador estando no Capão da Imbuia?",
+      "a": "Se o atendimento demora, as guias chegam em cima da hora ou você não sabe quanto paga de imposto, vale conversar. A DSM organiza a transição a partir da sede no Bacacheri, sem você precisar sair do Capão da Imbuia: o contato é pelo WhatsApp e pelos canais combinados."
+    },
+    {
+      "q": "Que tipos de empresa no Capão da Imbuia a DSM atende?",
+      "a": "A DSM atende comércios, lojas e prestadores de serviços da Av. Victor Ferreira do Amaral e do entorno do Museu de História Natural, além de MEI, prestadores de serviços e empresas de outros ramos, com contabilidade mensal, abertura de empresa, departamento pessoal e consultoria fiscal."
+    },
+    {
+      "q": "Como a localização no Capão da Imbuia ajuda quem busca um contador?",
+      "a": "O Capão da Imbuia é cortado pela Av. Victor Ferreira do Amaral e abriga o Museu de História Natural, com comércio e serviços atendendo os moradores da zona leste. Quem empreende na região ganha tempo resolvendo a contabilidade à distância com a DSM, mantendo atendimento próximo e humano a partir do Bacacheri."
+    },
+    {
+      "q": "Posso abrir minha empresa no Capão da Imbuia sem sair de casa?",
+      "a": "Na maior parte do processo, sim: a conversa inicial, o envio de documentos e as orientações são feitos à distância. Quando algum passo exigir presença ou assinatura, a equipe avisa com antecedência e combina o melhor caminho."
+    },
+    {
+      "q": "Como começo a contabilidade da minha empresa no Capão da Imbuia com a DSM?",
+      "a": "Chame a DSM no WhatsApp (41) 99143-0464, informe que sua empresa fica no Capão da Imbuia e conte o que você precisa: abertura, troca de contador, folha de pagamento ou organização dos impostos. A equipe responde com os próximos passos."
+    }
   ]
 }
